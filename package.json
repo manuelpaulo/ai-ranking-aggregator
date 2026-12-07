@@ -1,0 +1,23 @@
+{
+  "name": "ai-ranking-aggregator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads published my-ai-leaderboard rankings (ranking/0.1) and builds a static site that compares them on one scale per test.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "fetch": "node src/cli.ts fetch",
+    "build": "node src/cli.ts build",
+    "all": "node src/cli.ts all",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@10.24.0"
+}

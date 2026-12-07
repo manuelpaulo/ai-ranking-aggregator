@@ -1,0 +1,36 @@
+{
+  "lockfileVersion": 1,
+  "generator": "my-ai-leaderboard@0.1.0",
+  "plugins": {
+    "importer-folder": {
+      "version": "0.1.1",
+      "type": "importer",
+      "sha256": "4265c2a6c22fa26113be14e897105329072b2d2c4e287a04bc6d60b1bea1cdb5"
+    },
+    "validator-svg": {
+      "version": "0.1.0",
+      "type": "validator",
+      "sha256": "d6d99e0094314955bfad769f040d225cb933d182eb815a463e146f7c1e0cedbb"
+    },
+    "validator-media": {
+      "version": "0.1.0",
+      "type": "validator",
+      "sha256": "0a937aee3891f5d6dae3c64e8e33a19fb98b8741f27ea6b4ea5d4e7fc1abc9df"
+    },
+    "renderer-svg": {
+      "version": "0.1.0",
+      "type": "renderer",
+      "sha256": "0737fdf90de1cf9fc20b39a37bbe75fb404a4d2597b6bb0f9cfdcc7567ccf779"
+    },
+    "renderer-media": {
+      "version": "0.1.1",
+      "type": "renderer",
+      "sha256": "69f0b131575fc24c17cc534b3de58036ab8153f0df16fa35ffbc3738e6c2cd5b"
+    },
+    "judge-blind": {
+      "version": "0.1.0",
+      "type": "judge",
+      "sha256": "31402358cbc42ac0a21c4764efede5fc64ca750976637cc8bdd239c340df9f56"
+    }
+  }
+}

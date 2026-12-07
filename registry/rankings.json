@@ -1,0 +1,74 @@
+{
+  "$comment": "Public registry of rankings read by the aggregator. Add yours with a pull request: the URL where your site is published (the folder that holds ranking.json).",
+  "rankings": [],
+  "examples": [
+    {
+      "url": "../examples/my-ai-tests/",
+      "serve_at": "examples/my-ai-tests/"
+    },
+    {
+      "url": "../examples/old-vs-new/",
+      "serve_at": "examples/old-vs-new/"
+    },
+    {
+      "url": "../examples/cozy-3d-scenes/",
+      "serve_at": "examples/cozy-3d-scenes/"
+    },
+    {
+      "url": "../examples/night-skies/",
+      "serve_at": "examples/night-skies/"
+    },
+    {
+      "url": "../examples/browser-games/",
+      "serve_at": "examples/browser-games/"
+    },
+    {
+      "url": "../examples/retro-arcade/",
+      "serve_at": "examples/retro-arcade/"
+    },
+    {
+      "url": "../examples/svg-animals/",
+      "serve_at": "examples/svg-animals/"
+    },
+    {
+      "url": "../examples/charts/",
+      "serve_at": "examples/charts/"
+    },
+    {
+      "url": "../examples/weather-scenes/",
+      "serve_at": "examples/weather-scenes/"
+    },
+    {
+      "url": "../examples/pixel-art/",
+      "serve_at": "examples/pixel-art/"
+    }
+  ],
+  "$comment_examples": "Template rankings (made-up data) published by this site under /examples/, by three made-up creators (@user1.demo, @user2.demo, @user3.demo), used only with --include-examples and always labelled Example data.",
+  "example_votes": {
+    "$comment": "Made-up order of Trending and Top for the demo, used only with --include-examples while no visitor has voted. Labelled as example votes on the page.",
+    "trending": [
+      "examples-retro-arcade",
+      "examples-weather-scenes",
+      "examples-browser-games",
+      "examples-night-skies",
+      "examples-pixel-art",
+      "examples-cozy-3d-scenes",
+      "examples-svg-animals",
+      "examples-charts",
+      "examples-old-vs-new",
+      "examples-my-ai-tests"
+    ],
+    "top": [
+      "examples-browser-games",
+      "examples-my-ai-tests",
+      "examples-cozy-3d-scenes",
+      "examples-retro-arcade",
+      "examples-svg-animals",
+      "examples-old-vs-new",
+      "examples-weather-scenes",
+      "examples-charts",
+      "examples-night-skies",
+      "examples-pixel-art"
+    ]
+  }
+}

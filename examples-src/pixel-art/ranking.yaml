@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/ranking.schema.json
+#
+# EXAMPLE DATA for airankingaggregator.com. The models, the pictures and the
+# votes are made up. The short videos are drawn scenes standing in for the
+# screen recordings people post on X and YouTube.
+spec: ranking/0.1
+title: Pixel art
+description: "Example ranking: pixel art drawn as SVG from one prompt."
+author:
+  name: "@user3.demo"
+  x: "@example"
+license:
+  data: CC-BY-4.0
+  artifacts: CC-BY-4.0
+disclosures:
+  early_access: []
+  sponsored: false
+  affiliation: null
+
+contenders:
+  - id: model-f
+    name: Model F
+    model: example/model-f
+    interface: api
+  - id: model-a
+    name: Model A
+    model: example/model-a
+    interface: api
+    settings: { effort: high }
+  - id: model-h
+    name: Model H
+    model: example/model-h
+    interface: agent:example-agent@1.0
+
+tests:
+  - id: pixel-castle
+    title: Pixel-art castle
+    prompt: prompts/pixel-castle.md
+    category: svg
+    attempts: 1
+    selection: first
+  - id: pixel-ship
+    title: Pixel-art spaceship
+    prompt: prompts/pixel-ship.md
+    category: svg
+    attempts: 1
+    selection: first
+
+criteria:
+  - id: preference
+    maps_to: canon/overall.preference
+
+judging:
+  mode: blind-pairwise
+  repeat_pairs: 0.1
+  pairs_per_session: 30
+
+page:
+  layout: leaderboard
+
+theme:
+  preset: gallery
+  accent: "#C92A2A"

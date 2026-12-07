@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "endless-runner",
+  "contender": "model-h",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "068e31de5b8bc164737887385786e04e7233df77556144a386c836630e7d2db4",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "a7a72ea9d4af03e59c1c2485681bfbf3f584b8dd3e06834c893dc9c8d8e23ee1",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: endless runner in one html file, by Model H (example)."
+    }
+  ],
+  "latency_s": 41,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:browser-games"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "sunrise-sea",
+  "contender": "model-1",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "d1d8776b2b6ec2c8064ecd87c6bdf85b37e292a44b62b64425e06ca458b4eb76",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "495330f38e991c02ad5f8b1ea4fb5f08531f6d6de30b21a3f077602ae6ab69e3",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: sunrise over the sea, by Model 1 (example)."
+    }
+  ],
+  "latency_s": 37,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:weather-scenes"
+}

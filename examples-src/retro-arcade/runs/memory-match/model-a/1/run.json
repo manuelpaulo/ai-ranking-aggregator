@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "memory-match",
+  "contender": "model-a",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "3412d1355554fde9927143b128de8ff1f5ec2d96a891905b6c21e0208d2eb366",
+  "artifacts": [
+    {
+      "type": "link",
+      "url": "https://airankingaggregator.com/examples/retro-arcade/play/memory-match-model-a.html",
+      "platform": "other",
+      "playable": true,
+      "preview": {
+        "path": "preview.png",
+        "sha256": "1740b0a3d7e813026c787017416d6fcc80077ed17594309e0bfc0a8268d8e0c4"
+      },
+      "title": "Play Model A's memory match",
+      "alt": "Screenshot of memory match by Model A (example)."
+    }
+  ],
+  "latency_s": 43,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:retro-arcade"
+}

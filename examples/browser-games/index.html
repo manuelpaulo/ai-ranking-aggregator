@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-file browser games · Snake in one HTML file</title>
+<meta name="description" content="Example ranking: small games in a single HTML file, two you can play and two recorded while playing.">
+<meta property="og:title" content="One-file browser games · Snake in one HTML file">
+<meta property="og:description" content="Example ranking: small games in a single HTML file, two you can play and two recorded while playing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://airankingaggregator.com/examples/browser-games/">
+<link rel="canonical" href="https://airankingaggregator.com/examples/browser-games/">
+<meta property="og:image" content="https://airankingaggregator.com/examples/browser-games/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://airankingaggregator.com/examples/browser-games/og.png">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="my-ai-leaderboard">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Crect%20width%3D%2226%22%20height%3D%2226%22%20rx%3D%226%22%20fill%3D%22%2316181D%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%224.5%22%20fill%3D%22none%22%20stroke%3D%22%23BE185D%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2218%22%20r%3D%224.5%22%20fill%3D%22none%22%20stroke%3D%22%23BE185D%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%2018L12%2010L19%2018M12%2010H17%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--accent:#BE185D;--accent-ink:#FFFFFF}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff2) format("woff2")}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-500.woff2) format("woff2")}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-600.woff2) format("woff2")}@font-face{font-family:Space Grotesk;font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-500.woff2) format("woff2")}@font-face{font-family:Space Grotesk;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-700.woff2) format("woff2")}:root{color-scheme:light dark;--bg:#F4F5F7;--surface:#FFFFFF;--ink:#16181D;--muted:#5B616E;--body:#3A3F4A;--line:#DDE0E6;--line-soft:#EDEEF2;--panel:#F7F8FA;--card-border:#E4E6EB;--btn-border:#C9CCD3;--accent-soft:color-mix(in srgb,var(--accent) 30%,#FFFFFF);--accent-tint:color-mix(in srgb,var(--accent) 7%,#FFFFFF);--accent-text:color-mix(in srgb,var(--accent) 72%,#000000);--dark-card:#16181D;--dark-card-text:#FFFFFF;--dark-card-muted:#C9CCD3;--dark-card-label:color-mix(in srgb,var(--accent) 45%,#FFFFFF);--trust-bg:#E3EEFF;--trust-fg:#1D4FB8;--sample-bg:#FFF1D6;--sample-fg:#7A4B00;--fail:#9A2A12;--focus:#2F6FEB;--display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#0F1115;--surface:#181B21;--ink:#ECEEF2;--muted:#A3A9B5;--body:#C9CDD5;--line:#2A2E37;--line-soft:#252932;--panel:#1F232A;--card-border:#2A2E37;--btn-border:#3A3F4A;--accent-soft:color-mix(in srgb,var(--accent) 40%,#181B21);--accent-tint:color-mix(in srgb,var(--accent) 12%,#181B21);--accent-text:color-mix(in srgb,var(--accent) 60%,#FFFFFF);--dark-card:#0B0C0F;--trust-bg:#1A2B4D;--trust-fg:#A9C6FF;--sample-bg:#3D2E10;--sample-fg:#FFD48A;--fail:#FF9C85;--focus:#7EA6FF}}*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--ink)}a:hover{color:var(--accent-text)}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}h1,h2,h3{font-family:var(--display);margin:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--surface);padding:10px 14px;border-radius:10px;z-index:9}.skip:focus{top:12px;color:var(--surface)}.wrap{max-width:1280px;margin:0 auto;padding:24px clamp(12px,4vw,32px) 64px;display:flex;flex-direction:column;gap:24px}.card{background:var(--surface);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}.muted{color:var(--muted)}.note{font-size:13px;color:var(--muted)}.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 16px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.logo{width:44px;height:44px;border-radius:12px;background:#16181d;display:flex;align-items:center;justify-content:center;flex:none}.site-title{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1.2}.byline{font-size:14px;color:var(--muted)}.badge{font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}.badge-trust{background:var(--trust-bg);color:var(--trust-fg)}.badge-sample{background:var(--sample-bg);color:var(--sample-fg)}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}.nav a.primary{background:var(--ink);color:var(--bg)}.sample-note{background:var(--sample-bg);color:var(--sample-fg);border-radius:12px;padding:12px 16px;font-size:14px}.lead{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}.board{flex:999 1 560px}.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.board h1{font-size:clamp(26px,6vw,34px);letter-spacing:-.02em;line-height:1.1}.head h2{font-size:26px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;background:var(--surface);color:var(--ink);border:1px solid var(--btn-border)}.chip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}.rows{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}.rk{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.3fr) 64px;gap:16px;align-items:center}.rk-h{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 12px 6px}.rk-row{padding:12px;border-radius:12px}.rk-row.first{background:var(--accent-tint)}.rk-pos{font-family:var(--display);font-weight:700;font-size:20px}.who{display:flex;align-items:center;gap:12px;min-width:0}.mark{box-shadow:inset 0 0 0 1px #ffffff2e;width:36px;height:36px;flex:none;border-radius:10px;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}.name{font-weight:600;font-size:15px;overflow-wrap:anywhere}.setup{font-size:13px;color:var(--muted)}.bar{position:relative;height:24px}.bar .track{position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line-soft)}.bar .ci{position:absolute;top:7px;height:10px;border-radius:5px;background:var(--accent-soft);min-width:4px}.bar .pt{position:absolute;top:4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent)}.win{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.failtag{font-size:12px;font-weight:600;color:var(--fail)}.highlight{flex:1 1 380px;background:var(--dark-card);color:var(--dark-card-text);gap:16px}.hl-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dark-card-label)}.hl-art{background:#fff;border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;max-height:400px}.hl-art img{width:100%;height:100%;max-width:340px;object-fit:contain}.hl-name{font-family:var(--display);font-weight:700;font-size:22px}.hl-meta{font-size:14px;color:var(--dark-card-muted)}.btn-accent{align-self:flex-start;margin-top:auto;padding:12px 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.btn-accent:hover{color:var(--accent-ink);filter:brightness(1.05)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin:0;padding:0;list-style:none}.tile{text-decoration:none;color:var(--ink);border:1px solid var(--card-border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface);height:100%}.tile:hover{border-color:var(--accent)}.thumb{aspect-ratio:4/3;border-radius:10px;background:#f7f8fa;display:flex;align-items:center;justify-content:center;overflow:hidden}.thumb img{width:88%;height:88%;object-fit:contain}.failed{text-align:center;color:#9a2a12;font-weight:600;font-size:14px;padding:12px}.failed span{display:block;font-weight:400;color:#5b616e}.tile-foot{display:flex;justify-content:space-between;gap:8px;align-items:center}.tile-name{font-weight:600;font-size:14px}.tile-note{font-size:12px;color:var(--muted);text-align:right}.compare{border:2px solid var(--accent);gap:20px}.panes{display:flex;flex-wrap:wrap;gap:16px}.pane{flex:1 1 140px;min-width:0;border-radius:16px;background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:12px}.side{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:18px;width:36px;height:36px;border-radius:10px;background:#16181d;color:#fff;display:flex;align-items:center;justify-content:center}.pane-art{background:#fff;border-radius:12px;aspect-ratio:4/3;max-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden}.pane-art img{width:92%;height:92%;object-fit:contain}.votes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.vote{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--ink);color:var(--surface);font-weight:600}.vote.tie{border:1px solid var(--btn-border);background:var(--surface);color:var(--ink)}.vote:disabled{opacity:.5;cursor:default}.hint{text-align:center;font-size:13px;color:var(--muted)}.reveal{display:flex;flex-direction:column;gap:12px}.reveal ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}.reveal-actions{display:flex;gap:12px;flex-wrap:wrap}.status-line{font-size:14px;color:var(--muted);min-height:1.4em}.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}.trio .card{padding:24px;gap:12px}.trio h3{font-size:20px}.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line-soft)}.kv span:last-child{font-variant-numeric:tabular-nums;color:var(--body);text-align:right}.prose{font-size:14px;line-height:1.55;color:var(--body)}.prose p,.prose ul,.prose ol{margin:0 0 10px}.prose h4,.prose h5{margin:14px 0 6px;font-size:15px;color:var(--ink)}.prose code{font-size:13px;background:var(--panel);padding:1px 4px;border-radius:4px}.method:only-child{grid-column:1 / -1}@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}.foot{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:8px}.foot a{color:var(--muted)}@media(max-width:640px){.rk{grid-template-columns:28px minmax(0,1fr) 56px;gap:10px}.rk .bar{grid-column:1 / -1;order:4}.rk-barlabel{display:none}.card{padding:18px;border-radius:16px}.trio .card{padding:18px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.panes{gap:10px}.pane{padding:10px;gap:8px}.side{width:30px;height:30px;font-size:16px}.votes{gap:8px}.vote{flex:1 1 0;padding:0 8px;font-size:14px}}.vid{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}.vid video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}.vid-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:0;background:#16181dc7;color:#fff;font-size:20px;padding-left:4px;cursor:pointer}.vid.playing .vid-play{opacity:0}.vid.playing:hover .vid-play,.vid-play:focus-visible{opacity:1}.link-card{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;background:#f7f8fa;color:#16181d}.link-card img{width:100%;flex:1;min-height:0;object-fit:contain}.link-ph{font-weight:600;font-size:14px;text-align:center;color:#3a3f4a;padding:12px}.embed-play{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#16181d;color:#fff;font-weight:600;font-size:14px}.link-open{font-size:13px;font-weight:600;color:#16181d}.play-open{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none}.play-open:hover{filter:brightness(1.08)}.play-host{font-size:12px;color:#4b5160}.link-card iframe{width:100%;flex:1;min-height:360px;border:0;border-radius:10px;background:#fff}.thumb-link{aspect-ratio:auto;min-height:220px}.kv-group{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:10px}.bt-hero{align-items:stretch;gap:14px}.bt-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}.bt-side{display:flex;align-items:center;gap:14px;min-width:0}.bt-right{flex-direction:row-reverse;text-align:right}.mark-lg{width:56px;height:56px;border-radius:14px;font-size:22px}.bt-name{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.4vw,30px);line-height:1.1;overflow-wrap:anywhere}.bt-score{font-family:var(--display);font-weight:700;font-size:clamp(44px,9vw,84px);line-height:1;display:flex;gap:12px;font-variant-numeric:tabular-nums}.bt-dash{color:var(--muted)}.bt-headline{margin:0;text-align:center;font-size:18px;font-weight:600}.bt-center{text-align:center;margin:0}.bt-caution{margin:0 auto;max-width:640px;text-align:center;font-size:14px;background:var(--sample-bg);color:var(--sample-fg);border-radius:12px;padding:10px 14px}.bt-rows{display:flex;flex-direction:column;gap:24px}.bt-row h2{font-size:22px}.bt-prompt{margin:0;font-size:14px;color:var(--body)}.bt-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.bt-cell{border:2px solid var(--card-border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}.bt-won{border-color:var(--accent)}.bt-cell-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bt-cell-head .tile-note{margin-left:auto}.bt-badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}@media(max-width:640px){.bt-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bt-score{grid-column:1 / -1;grid-row:1;justify-content:center}.mark-lg{width:40px;height:40px;font-size:17px}.bt-pair{gap:8px}.bt-cell{padding:8px}}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+<div class="brand">
+<div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="7" cy="18" r="5" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="19" cy="18" r="5" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M7 18L12 10L19 18M12 10H17" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div><div class="site-title">One-file browser games</div><div class="byline"><a href="https://x.com/example">@user2.demo</a> · updated Dec 7, 2026 · 4 tests, 3 contenders</div></div>
+<span class="badge badge-trust" title="Artifacts as provided by the author, without a link to the original conversation.">N0 · Declared</span>
+<span class="badge badge-sample">Example data</span>
+</div>
+<nav class="nav" aria-label="Sections"><a href="#leaderboard">Leaderboard</a><a href="#gallery">Gallery</a><a href="#compare" class="primary">Compare blind</a><a href="#methodology">Methodology</a></nav>
+</header>
+<main id="main" class="wrap" style="padding:0;gap:24px">
+<p class="sample-note"><strong>Example data.</strong> These contenders, pictures and votes come from the template and are made up. They are not results of real models.</p>
+<section id="leaderboard" class="lead" aria-label="Leaderboard and highlight">
+<div class="card board" data-test-panel="snake">
+<div class="head"><h1>Snake in one HTML file</h1><span class="byline">overall preference · blind pairs</span></div>
+<div class="chips" role="group" aria-label="Test"><button type="button" class="chip" data-chip="snake" aria-pressed="true">Snake in one HTML file</button><button type="button" class="chip" data-chip="breakout" aria-pressed="false">Brick breaker you can play</button><button type="button" class="chip" data-chip="cave-flyer" aria-pressed="false">Cave flyer you can play</button><button type="button" class="chip" data-chip="endless-runner" aria-pressed="false">Endless runner in one HTML file</button></div>
+<ol class="rows" aria-label="Leaderboard">
+<li class="rk rk-h" aria-hidden="true"><span>#</span><span>Contender</span><span class="rk-barlabel">Estimated strength and 95% interval</span><span style="text-align:right">Wins</span></li>
+<li class="rk rk-row first">
+<span class="rk-pos">1</span>
+<div class="who"><div class="mark" style="background:#7B5CD6" aria-hidden="true">H</div><div style="min-width:0"><div class="name">Model H</div><div class="setup">agent · example-agent 1.0</div></div></div>
+<div class="bar" role="img" aria-label="Model H: estimated 71, 95% interval 19 to 94"><div class="track"></div><div class="ci" style="left:19.2%;width:74.7%"></div><div class="pt" style="left:71.3%"></div></div>
+<span class="win">75%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">2</span>
+<div class="who"><div class="mark" style="background:#16181D" aria-hidden="true">A</div><div style="min-width:0"><div class="name">Model A</div><div class="setup">API · high effort</div></div></div>
+<div class="bar" role="img" aria-label="Model A: estimated 50, 95% interval 9 to 91"><div class="track"></div><div class="ci" style="left:9.4%;width:81.3%"></div><div class="pt" style="left:50.0%"></div></div>
+<span class="win">50%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">3</span>
+<div class="who"><div class="mark" style="background:#2F6FEB" aria-hidden="true">1</div><div style="min-width:0"><div class="name">Model 1</div><div class="setup">chat app</div></div></div>
+<div class="bar" role="img" aria-label="Model 1: estimated 29, 95% interval 6 to 76"><div class="track"></div><div class="ci" style="left:6.0%;width:70.0%"></div><div class="pt" style="left:28.7%"></div></div>
+<span class="win">25%</span>
+</li>
+</ol>
+<div class="note">Sorted by the lower end of the interval. A failure counts as a loss.</div>
+</div><aside class="card highlight" aria-label="Highlight: first place" data-test-panel="snake">
+<div class="hl-label">Highlight · 1st place</div>
+<div class="hl-art"><div class="vid"><video src="runs/snake/model-h/1/recording.mp4" poster="runs/snake/model-h/1/poster.jpg" aria-label="A short made-up video: snake in one html file, by Model H (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div>
+<div><div class="hl-name">Model H</div><div class="hl-meta">agent · example-agent 1.0 · attempt 1 of 1 · 26 s</div></div>
+<a class="btn-accent" href="#compare">Compare with another →</a>
+</aside>
+<div class="card board" data-test-panel="breakout" hidden>
+<div class="head"><h1>Brick breaker you can play</h1><span class="byline">overall preference · blind pairs</span></div>
+<div class="chips" role="group" aria-label="Test"><button type="button" class="chip" data-chip="snake" aria-pressed="false">Snake in one HTML file</button><button type="button" class="chip" data-chip="breakout" aria-pressed="true">Brick breaker you can play</button><button type="button" class="chip" data-chip="cave-flyer" aria-pressed="false">Cave flyer you can play</button><button type="button" class="chip" data-chip="endless-runner" aria-pressed="false">Endless runner in one HTML file</button></div>
+<ol class="rows" aria-label="Leaderboard">
+<li class="rk rk-h" aria-hidden="true"><span>#</span><span>Contender</span><span class="rk-barlabel">Estimated strength and 95% interval</span><span style="text-align:right">Wins</span></li>
+<li class="rk rk-row first">
+<span class="rk-pos">1</span>
+<div class="who"><div class="mark" style="background:#16181D" aria-hidden="true">A</div><div style="min-width:0"><div class="name">Model A</div><div class="setup">API · high effort</div></div></div>
+<div class="bar" role="img" aria-label="Model A: estimated 81, 95% interval 66 to 93"><div class="track"></div><div class="ci" style="left:66.4%;width:26.6%"></div><div class="pt" style="left:81.2%"></div></div>
+<span class="win">88%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">2</span>
+<div class="who"><div class="mark" style="background:#7B5CD6" aria-hidden="true">H</div><div style="min-width:0"><div class="name">Model H</div><div class="setup">agent · example-agent 1.0</div></div></div>
+<div class="bar" role="img" aria-label="Model H: estimated 60, 95% interval 43 to 76"><div class="track"></div><div class="ci" style="left:43.2%;width:33.1%"></div><div class="pt" style="left:60.3%"></div></div>
+<span class="win">63%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">3</span>
+<div class="who"><div class="mark" style="background:#2F6FEB" aria-hidden="true">1</div><div style="min-width:0"><div class="name">Model 1</div><div class="setup">chat app</div></div></div>
+<div class="bar" role="img" aria-label="Model 1: estimated 9, 95% interval 6 to 20"><div class="track"></div><div class="ci" style="left:6.2%;width:13.7%"></div><div class="pt" style="left:8.6%"></div></div>
+<span class="win">0%</span>
+</li>
+</ol>
+<div class="note">Sorted by the lower end of the interval. A failure counts as a loss.</div>
+</div><aside class="card highlight" aria-label="Highlight: first place" data-test-panel="breakout" hidden>
+<div class="hl-label">Highlight · 1st place</div>
+<div class="hl-art"><div class="link-card play-card"><img src="runs/breakout/model-a/1/preview.png" alt="Screenshot of brick breaker by Model A (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/breakout-model-a.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model A's brick breaker</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div>
+<div><div class="hl-name">Model A</div><div class="hl-meta">API · high effort · attempt 1 of 1 · 28 s</div></div>
+
+</aside>
+<div class="card board" data-test-panel="cave-flyer" hidden>
+<div class="head"><h1>Cave flyer you can play</h1><span class="byline">overall preference · blind pairs</span></div>
+<div class="chips" role="group" aria-label="Test"><button type="button" class="chip" data-chip="snake" aria-pressed="false">Snake in one HTML file</button><button type="button" class="chip" data-chip="breakout" aria-pressed="false">Brick breaker you can play</button><button type="button" class="chip" data-chip="cave-flyer" aria-pressed="true">Cave flyer you can play</button><button type="button" class="chip" data-chip="endless-runner" aria-pressed="false">Endless runner in one HTML file</button></div>
+<ol class="rows" aria-label="Leaderboard">
+<li class="rk rk-h" aria-hidden="true"><span>#</span><span>Contender</span><span class="rk-barlabel">Estimated strength and 95% interval</span><span style="text-align:right">Wins</span></li>
+<li class="rk rk-row first">
+<span class="rk-pos">1</span>
+<div class="who"><div class="mark" style="background:#16181D" aria-hidden="true">A</div><div style="min-width:0"><div class="name">Model A</div><div class="setup">API · high effort</div></div></div>
+<div class="bar" role="img" aria-label="Model A: estimated 71, 95% interval 28 to 93"><div class="track"></div><div class="ci" style="left:27.5%;width:65.7%"></div><div class="pt" style="left:71.3%"></div></div>
+<span class="win">75%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">2</span>
+<div class="who"><div class="mark" style="background:#2F6FEB" aria-hidden="true">1</div><div style="min-width:0"><div class="name">Model 1</div><div class="setup">chat app</div></div></div>
+<div class="bar" role="img" aria-label="Model 1: estimated 39, 95% interval 9 to 74"><div class="track"></div><div class="ci" style="left:9.4%;width:64.9%"></div><div class="pt" style="left:39.4%"></div></div>
+<span class="win">38%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">3</span>
+<div class="who"><div class="mark" style="background:#7B5CD6" aria-hidden="true">H</div><div style="min-width:0"><div class="name">Model H</div><div class="setup">agent · example-agent 1.0</div></div></div>
+<div class="bar" role="img" aria-label="Model H: estimated 39, 95% interval 9 to 81"><div class="track"></div><div class="ci" style="left:8.8%;width:71.9%"></div><div class="pt" style="left:39.4%"></div></div>
+<span class="win">38%</span>
+</li>
+</ol>
+<div class="note">Sorted by the lower end of the interval. A failure counts as a loss.</div>
+</div><aside class="card highlight" aria-label="Highlight: first place" data-test-panel="cave-flyer" hidden>
+<div class="hl-label">Highlight · 1st place</div>
+<div class="hl-art"><div class="link-card play-card"><img src="runs/cave-flyer/model-a/1/preview.png" alt="Screenshot of cave flyer by Model A (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/cave-flyer-model-a.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model A's cave flyer</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div>
+<div><div class="hl-name">Model A</div><div class="hl-meta">API · high effort · attempt 1 of 1 · 51 s</div></div>
+
+</aside>
+<div class="card board" data-test-panel="endless-runner" hidden>
+<div class="head"><h1>Endless runner in one HTML file</h1><span class="byline">overall preference · blind pairs</span></div>
+<div class="chips" role="group" aria-label="Test"><button type="button" class="chip" data-chip="snake" aria-pressed="false">Snake in one HTML file</button><button type="button" class="chip" data-chip="breakout" aria-pressed="false">Brick breaker you can play</button><button type="button" class="chip" data-chip="cave-flyer" aria-pressed="false">Cave flyer you can play</button><button type="button" class="chip" data-chip="endless-runner" aria-pressed="true">Endless runner in one HTML file</button></div>
+<ol class="rows" aria-label="Leaderboard">
+<li class="rk rk-h" aria-hidden="true"><span>#</span><span>Contender</span><span class="rk-barlabel">Estimated strength and 95% interval</span><span style="text-align:right">Wins</span></li>
+<li class="rk rk-row first">
+<span class="rk-pos">1</span>
+<div class="who"><div class="mark" style="background:#16181D" aria-hidden="true">A</div><div style="min-width:0"><div class="name">Model A</div><div class="setup">API · high effort</div></div></div>
+<div class="bar" role="img" aria-label="Model A: estimated 91, 95% interval 67 to 94"><div class="track"></div><div class="ci" style="left:67.2%;width:26.8%"></div><div class="pt" style="left:91.2%"></div></div>
+<span class="win">100%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">2</span>
+<div class="who"><div class="mark" style="background:#7B5CD6" aria-hidden="true">H</div><div style="min-width:0"><div class="name">Model H</div><div class="setup">agent · example-agent 1.0</div></div></div>
+<div class="bar" role="img" aria-label="Model H: estimated 50, 95% interval 28 to 76"><div class="track"></div><div class="ci" style="left:28.0%;width:48.3%"></div><div class="pt" style="left:50.0%"></div></div>
+<span class="win">50%</span>
+</li>
+<li class="rk rk-row">
+<span class="rk-pos">3</span>
+<div class="who"><div class="mark" style="background:#2F6FEB" aria-hidden="true">1</div><div style="min-width:0"><div class="name">Model 1</div><div class="setup">chat app</div></div></div>
+<div class="bar" role="img" aria-label="Model 1: estimated 9, 95% interval 6 to 28"><div class="track"></div><div class="ci" style="left:6.0%;width:22.3%"></div><div class="pt" style="left:8.8%"></div></div>
+<span class="win">0%</span>
+</li>
+</ol>
+<div class="note">Sorted by the lower end of the interval. A failure counts as a loss.</div>
+</div><aside class="card highlight" aria-label="Highlight: first place" data-test-panel="endless-runner" hidden>
+<div class="hl-label">Highlight · 1st place</div>
+<div class="hl-art"><div class="vid"><video src="runs/endless-runner/model-a/1/recording.mp4" poster="runs/endless-runner/model-a/1/poster.jpg" aria-label="A short made-up video: endless runner in one html file, by Model A (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div>
+<div><div class="hl-name">Model A</div><div class="hl-meta">API · high effort · attempt 1 of 1 · 26 s</div></div>
+<a class="btn-accent" href="#compare">Compare with another →</a>
+</aside>
+</section>
+<section id="gallery" class="card" data-test-panel="snake" aria-labelledby="gallery-h-snake">
+<div class="head"><h2 id="gallery-h-snake">Gallery · Snake in one HTML file</h2><span class="byline">First attempt of each contender · selection: first</span></div>
+<ul class="grid">
+<li><div class="tile"><div class="thumb"><div class="vid"><video src="runs/snake/model-a/1/recording.mp4" poster="runs/snake/model-a/1/poster.jpg" aria-label="A short made-up video: snake in one html file, by Model A (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div><div class="tile-foot"><span class="tile-name">Model A</span><span class="tile-note">89 s</span></div></div></li>
+<li><div class="tile"><div class="thumb"><div class="vid"><video src="runs/snake/model-1/1/recording.mp4" poster="runs/snake/model-1/1/poster.jpg" aria-label="A short made-up video: snake in one html file, by Model 1 (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div><div class="tile-foot"><span class="tile-name">Model 1</span><span class="tile-note">2 min</span></div></div></li>
+<li><div class="tile"><div class="thumb"><div class="vid"><video src="runs/snake/model-h/1/recording.mp4" poster="runs/snake/model-h/1/poster.jpg" aria-label="A short made-up video: snake in one html file, by Model H (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div><div class="tile-foot"><span class="tile-name">Model H</span><span class="tile-note">26 s</span></div></div></li>
+</ul>
+</section>
+<section id="gallery-breakout" class="card" data-test-panel="breakout" hidden aria-labelledby="gallery-h-breakout">
+<div class="head"><h2 id="gallery-h-breakout">Gallery · Brick breaker you can play</h2><span class="byline">First attempt of each contender · selection: first</span></div>
+<ul class="grid">
+<li><div class="tile"><div class="thumb thumb-link"><div class="link-card play-card"><img src="runs/breakout/model-a/1/preview.png" alt="Screenshot of brick breaker by Model A (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/breakout-model-a.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model A's brick breaker</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div><div class="tile-foot"><span class="tile-name">Model A</span><span class="tile-note">28 s</span></div></div></li>
+<li><div class="tile"><div class="thumb thumb-link"><div class="link-card play-card"><img src="runs/breakout/model-1/1/preview.png" alt="Screenshot of brick breaker by Model 1 (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/breakout-model-1.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model 1's brick breaker</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div><div class="tile-foot"><span class="tile-name">Model 1</span><span class="tile-note">22 s</span></div></div></li>
+<li><div class="tile"><div class="thumb thumb-link"><div class="link-card play-card"><img src="runs/breakout/model-h/1/preview.png" alt="Screenshot of brick breaker by Model H (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/breakout-model-h.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model H's brick breaker</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div><div class="tile-foot"><span class="tile-name">Model H</span><span class="tile-note">29 s</span></div></div></li>
+</ul>
+</section>
+<section id="gallery-cave-flyer" class="card" data-test-panel="cave-flyer" hidden aria-labelledby="gallery-h-cave-flyer">
+<div class="head"><h2 id="gallery-h-cave-flyer">Gallery · Cave flyer you can play</h2><span class="byline">First attempt of each contender · selection: first</span></div>
+<ul class="grid">
+<li><div class="tile"><div class="thumb thumb-link"><div class="link-card play-card"><img src="runs/cave-flyer/model-a/1/preview.png" alt="Screenshot of cave flyer by Model A (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/cave-flyer-model-a.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model A's cave flyer</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div><div class="tile-foot"><span class="tile-name">Model A</span><span class="tile-note">51 s</span></div></div></li>
+<li><div class="tile"><div class="thumb thumb-link"><div class="link-card play-card"><img src="runs/cave-flyer/model-1/1/preview.png" alt="Screenshot of cave flyer by Model 1 (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/cave-flyer-model-1.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model 1's cave flyer</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div><div class="tile-foot"><span class="tile-name">Model 1</span><span class="tile-note">64 s</span></div></div></li>
+<li><div class="tile"><div class="thumb thumb-link"><div class="link-card play-card"><img src="runs/cave-flyer/model-h/1/preview.png" alt="Screenshot of cave flyer by Model H (example)." loading="lazy" decoding="async"><a class="play-open" href="https://airankingaggregator.com/examples/browser-games/play/cave-flyer-model-h.html" rel="noopener nofollow" target="_blank">▶ Play<span class="sr-only"> Play Model H's cave flyer</span></a><span class="play-host">Opens airankingaggregator.com in a new tab</span></div></div><div class="tile-foot"><span class="tile-name">Model H</span><span class="tile-note">2 min</span></div></div></li>
+</ul>
+</section>
+<section id="gallery-endless-runner" class="card" data-test-panel="endless-runner" hidden aria-labelledby="gallery-h-endless-runner">
+<div class="head"><h2 id="gallery-h-endless-runner">Gallery · Endless runner in one HTML file</h2><span class="byline">First attempt of each contender · selection: first</span></div>
+<ul class="grid">
+<li><div class="tile"><div class="thumb"><div class="vid"><video src="runs/endless-runner/model-a/1/recording.mp4" poster="runs/endless-runner/model-a/1/poster.jpg" aria-label="A short made-up video: endless runner in one html file, by Model A (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div><div class="tile-foot"><span class="tile-name">Model A</span><span class="tile-note">26 s</span></div></div></li>
+<li><div class="tile"><div class="thumb"><div class="vid"><video src="runs/endless-runner/model-1/1/recording.mp4" poster="runs/endless-runner/model-1/1/poster.jpg" aria-label="A short made-up video: endless runner in one html file, by Model 1 (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div><div class="tile-foot"><span class="tile-name">Model 1</span><span class="tile-note">34 s</span></div></div></li>
+<li><div class="tile"><div class="thumb"><div class="vid"><video src="runs/endless-runner/model-h/1/recording.mp4" poster="runs/endless-runner/model-h/1/poster.jpg" aria-label="A short made-up video: endless runner in one html file, by Model H (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div><div class="tile-foot"><span class="tile-name">Model H</span><span class="tile-note">41 s</span></div></div></li>
+</ul>
+</section>
+<section id="compare" class="card compare" data-compare aria-labelledby="compare-h">
+<div class="head">
+<h2 id="compare-h">Compare blind</h2>
+<span class="status-line" data-progress aria-live="polite">You judged 0 of 30 pairs · names revealed at the end</span>
+</div>
+<p class="byline" data-pair-test></p>
+<p class="sr-only" data-pair-label aria-live="polite"></p>
+<div class="panes" data-panes data-sync>
+<div class="pane">
+<span class="side" data-side-label="0">A</span>
+<div class="pane-art"><div class="vid"><video data-side="0" src="runs/snake/model-a/1/recording.mp4" poster="runs/snake/model-a/1/poster.jpg" aria-label="A short made-up video: snake in one html file, by Model A (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div>
+</div>
+<div class="pane">
+<span class="side" data-side-label="1">B</span>
+<div class="pane-art"><div class="vid"><video data-side="1" src="runs/snake/model-1/1/recording.mp4" poster="runs/snake/model-1/1/poster.jpg" aria-label="A short made-up video: snake in one html file, by Model 1 (example)." muted loop playsinline preload="metadata"></video><button type="button" class="vid-play" aria-label="Play">▶</button></div></div>
+</div>
+</div>
+<div class="votes" data-votes>
+<button type="button" class="vote" data-vote="left" aria-keyshortcuts="ArrowLeft">← A is better</button>
+<button type="button" class="vote tie" data-vote="tie" aria-keyshortcuts="ArrowDown">↓ Tie</button>
+<button type="button" class="vote" data-vote="right" aria-keyshortcuts="ArrowRight">B is better →</button>
+</div>
+<div class="hint">Keys ← ↓ → · overall preference · random sides · some pairs come back with sides swapped · your votes stay in your browser</div>
+<div class="reveal" data-reveal hidden tabindex="-1"></div>
+</section>
+<section class="trio" aria-label="Cost and methodology">
+<div class="card" data-test-panel="snake"><h3>Cost and time</h3><div class="kv"><span>Model A · API</span><span>89 s</span></div><div class="kv"><span>Model 1 · chat app</span><span>2 min</span></div><div class="kv"><span>Model H · agent</span><span>26 s</span></div></div><div class="card" data-test-panel="breakout" hidden><h3>Cost and time</h3><div class="kv"><span>Model A · API</span><span>28 s</span></div><div class="kv"><span>Model 1 · chat app</span><span>22 s</span></div><div class="kv"><span>Model H · agent</span><span>29 s</span></div></div><div class="card" data-test-panel="cave-flyer" hidden><h3>Cost and time</h3><div class="kv"><span>Model A · API</span><span>51 s</span></div><div class="kv"><span>Model 1 · chat app</span><span>64 s</span></div><div class="kv"><span>Model H · agent</span><span>2 min</span></div></div><div class="card" data-test-panel="endless-runner" hidden><h3>Cost and time</h3><div class="kv"><span>Model A · API</span><span>26 s</span></div><div class="kv"><span>Model 1 · chat app</span><span>34 s</span></div><div class="kv"><span>Model H · agent</span><span>41 s</span></div></div>
+<div id="methodology" class="card method">
+<h3>Methodology</h3>
+<div class="prose"><p><strong>Snake in one HTML file:</strong> 1 attempt per contender, the first one counts. 6 blind pairwise judgments by made-up example votes. A failed attempt loses to every valid one.</p><p><strong>Brick breaker you can play:</strong> 1 attempt per contender, the first one counts. 6 pairwise (names visible, not blind) judgments by made-up example votes. A failed attempt loses to every valid one.</p><p><strong>Cave flyer you can play:</strong> 1 attempt per contender, the first one counts. 6 pairwise (names visible, not blind) judgments by made-up example votes. A failed attempt loses to every valid one.</p><p><strong>Endless runner in one HTML file:</strong> 1 attempt per contender, the first one counts. 6 blind pairwise judgments by made-up example votes. A failed attempt loses to every valid one.</p><p>Strength is a Bradley-Terry estimate (ties count half), shown as the expected win rate against the others, with a 95% bootstrap interval. Evidence level: N0 · Declared — artifacts as provided by the author, without a link to the original conversation.</p></div>
+<div class="prose"><p><strong>This is example data.</strong> The three models are made up. The pictures and videos are drawn scenes made for the example (the videos are drawn animations; the games really run), standing in for the screen recordings people post on X and YouTube. The votes are made up too.</p>
+<p>It is here to show how the aggregator joins rankings: the pelican test links these models to the ones of the other example rankings.</p></div>
+<div class="prose"><p><strong>Disclosures:</strong> No early access, not sponsored.</p></div>
+<a href="ranking.json" style="font-weight:600;font-size:14px">Download the data (ranking.json) →</a>
+</div>
+</section>
+</main>
+<footer class="foot">
+<span>data CC-BY-4.0</span>
+<span>Made with <a href="https://github.com/manuelpaulo/my-ai-leaderboard">my-ai-leaderboard</a> · Gallery theme</span>
+</footer>
+</div>
+<script type="application/json" id="mal-data">{"layout":"leaderboard","tests":{"snake":{"title":"Snake in one HTML file","items":[{"key":"model-a#1","media":{"kind":"video","src":"runs/snake/model-a/1/recording.mp4","poster":"runs/snake/model-a/1/poster.jpg","alt":"A short made-up video: snake in one html file, by Model A (example)."},"name":"Model A"},{"key":"model-1#1","media":{"kind":"video","src":"runs/snake/model-1/1/recording.mp4","poster":"runs/snake/model-1/1/poster.jpg","alt":"A short made-up video: snake in one html file, by Model 1 (example)."},"name":"Model 1"},{"key":"model-h#1","media":{"kind":"video","src":"runs/snake/model-h/1/recording.mp4","poster":"runs/snake/model-h/1/poster.jpg","alt":"A short made-up video: snake in one html file, by Model H (example)."},"name":"Model H"}],"criterion":"overall preference"},"breakout":{"title":"Brick breaker you can play","items":[],"criterion":"overall preference"},"cave-flyer":{"title":"Cave flyer you can play","items":[],"criterion":"overall preference"},"endless-runner":{"title":"Endless runner in one HTML file","items":[{"key":"model-a#1","media":{"kind":"video","src":"runs/endless-runner/model-a/1/recording.mp4","poster":"runs/endless-runner/model-a/1/poster.jpg","alt":"A short made-up video: endless runner in one html file, by Model A (example)."},"name":"Model A"},{"key":"model-1#1","media":{"kind":"video","src":"runs/endless-runner/model-1/1/recording.mp4","poster":"runs/endless-runner/model-1/1/poster.jpg","alt":"A short made-up video: endless runner in one html file, by Model 1 (example)."},"name":"Model 1"},{"key":"model-h#1","media":{"kind":"video","src":"runs/endless-runner/model-h/1/recording.mp4","poster":"runs/endless-runner/model-h/1/poster.jpg","alt":"A short made-up video: endless runner in one html file, by Model H (example)."},"name":"Model H"}],"criterion":"overall preference"}},"pairsPerSession":30,"repeatShare":0.1}</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

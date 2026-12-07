@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/ranking.schema.json
+#
+# EXAMPLE DATA for airankingaggregator.com. The models, the pictures and the
+# votes are made up. The short videos are drawn scenes standing in for the
+# screen recordings people post on X and YouTube.
+spec: ranking/0.1
+title: SVG animals
+description: "Example ranking: animals drawn as SVG from one prompt, the pelican on a bicycle included."
+author:
+  name: "@user2.demo"
+  x: "@example"
+license:
+  data: CC-BY-4.0
+  artifacts: CC-BY-4.0
+disclosures:
+  early_access: []
+  sponsored: false
+  affiliation: null
+
+contenders:
+  - id: model-e
+    name: Model E
+    model: example/model-e
+    interface: chat-app
+  - id: model-1
+    name: Model 1
+    model: example/model-1
+    interface: chat-app
+  - id: model-a
+    name: Model A
+    model: example/model-a
+    interface: api
+    settings: { effort: high }
+
+tests:
+  - id: fox-snow
+    title: Fox sitting in the snow
+    prompt: prompts/fox-snow.md
+    category: svg
+    attempts: 1
+    selection: first
+  - id: owl-branch
+    title: Owl on a branch at night
+    prompt: prompts/owl-branch.md
+    category: svg
+    attempts: 1
+    selection: first
+  - use: canon/svg/pelican-bicycle@1   # "Generate an SVG of a pelican riding a bicycle" (Simon Willison)
+    attempts: 1
+    selection: first
+
+criteria:
+  - id: preference
+    maps_to: canon/overall.preference
+
+judging:
+  mode: blind-pairwise
+  repeat_pairs: 0.1
+  pairs_per_session: 30
+
+page:
+  layout: leaderboard
+
+theme:
+  preset: gallery
+  accent: "#C2255C"

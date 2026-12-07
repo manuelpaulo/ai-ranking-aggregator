@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Paddle duel you can play by Model B (example)</title>
+<style>
+html,body{margin:0;height:100%;background:#14171F;color:#fff;font:14px/1.4 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+canvas{max-width:100vw;max-height:80vh;touch-action:none;}
+p{margin:0;color:#9AA3B5;text-align:center;padding:0 12px}
+
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="400" aria-label="Paddle duel: move your paddle with the arrow keys, the mouse or a finger"></canvas>
+<p>Up and down arrows, mouse or touch to move · R to restart · first to 5 wins</p>
+<p>Example data for airankingaggregator.com: a made-up model's game, written to show what a playable result is.</p>
+<script>
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const c=document.getElementById('c'),x=c.getContext('2d'),W=640,H=400;
+const LEVEL=1,HUE='#F08C00',keys={};
+addEventListener('keydown',e=>{keys[e.key]=true;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.key]=false});
+function pos(e){const b=c.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return{x:(p.clientX-b.left)*W/b.width,y:(p.clientY-b.top)*H/b.height}}
+function banner(t,s){x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='700 32px system-ui';x.fillText(t,W/2,H/2);x.font='16px system-ui';x.fillText(s,W/2,H/2+30);x.textAlign='left'}
+function bg(){x.fillStyle=LEVEL===2?'#0B1020':'#000';x.fillRect(0,0,W,H);if(LEVEL===2){x.strokeStyle='rgba(255,255,255,.04)';for(let i=0;i<W;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}}}
+function rect(px,py,w,h,r){if(LEVEL===2){x.beginPath();x.roundRect(px,py,w,h,r);x.fill()}else x.fillRect(px,py,w,h)}
+
+let me,cpu,ball,sc,over;
+function reset(){me={y:H/2-40};cpu={y:H/2-40};sc=[0,0];over=false;serve(1)}
+function serve(d){ball={x:W/2,y:H/2,vx:4*d,vy:(rnd()-.5)*5}}
+const PH=LEVEL===0?60:80;
+c.addEventListener('mousemove',e=>{if(LEVEL>0)me.y=Math.max(0,Math.min(H-PH,pos(e).y-PH/2))});
+c.addEventListener('touchmove',e=>{me.y=Math.max(0,Math.min(H-PH,pos(e).y-PH/2));e.preventDefault()},{passive:false});
+c.addEventListener('click',()=>{if(over)reset()});
+addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')reset()});
+function step(auto){
+  if(over)return;
+  if(keys.ArrowUp)me.y=Math.max(0,me.y-7);if(keys.ArrowDown)me.y=Math.min(H-PH,me.y+7);
+  if(auto)me.y+=Math.max(-6,Math.min(6,ball.y-PH/2-me.y));
+  cpu.y+=Math.max(-(3+LEVEL),Math.min(3+LEVEL,ball.y-PH/2-cpu.y));
+  ball.x+=ball.vx;ball.y+=ball.vy;
+  if(ball.y<6||ball.y>H-6)ball.vy*=-1;
+  if(ball.vx<0&&ball.x<34&&ball.x>20&&ball.y>me.y&&ball.y<me.y+PH){ball.vx=-ball.vx*1.05;ball.vy=(ball.y-me.y-PH/2)/8}
+  if(ball.vx>0&&ball.x>W-34&&ball.x<W-20&&ball.y>cpu.y&&ball.y<cpu.y+PH){ball.vx=-ball.vx*1.05;ball.vy=(ball.y-cpu.y-PH/2)/8}
+  if(ball.x<0){sc[1]++;serve(1)}if(ball.x>W){sc[0]++;serve(-1)}
+  if(sc[0]>=5||sc[1]>=5)over=true;
+}
+function draw(){
+  bg();x.fillStyle=LEVEL===2?'#2A3150':'#444';for(let y=0;y<H;y+=24)x.fillRect(W/2-2,y,4,12);
+  x.fillStyle=LEVEL===2?'#E9ECF5':HUE;rect(20,me.y,12,PH,6);x.fillStyle=LEVEL===0?HUE:'#FF6B6B';rect(W-32,cpu.y,12,PH,6);
+  x.fillStyle='#fff';x.beginPath();x.arc(ball.x,ball.y,LEVEL===0?5:7,0,7);x.fill();
+  if(LEVEL>0){x.font=(LEVEL===2?'700 ':'')+'36px system-ui';x.fillStyle='#CED4DA';x.textAlign='center';x.fillText(sc[0],W/2-60,50);x.fillText(sc[1],W/2+60,50);x.textAlign='left'}
+  if(over)banner(sc[0]>sc[1]?'You win!':'The computer wins','Click or press R to play again');
+}
+reset();for(let i=0;i<(LEVEL===2?260:180);i++)step(true);
+(function loop(){step(false);draw();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>

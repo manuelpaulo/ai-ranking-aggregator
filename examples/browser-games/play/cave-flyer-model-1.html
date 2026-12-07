@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Cave flyer you can play by Model 1 (example)</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font:14px/1.4 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+canvas{max-width:100vw;max-height:80vh;touch-action:none;}
+p{margin:0;color:#9AA3B5;text-align:center;padding:0 12px}
+
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="400" aria-label="Cave flyer: hold the space bar, the mouse button or a finger to rise"></canvas>
+<p>hold space</p>
+<p>Example data for airankingaggregator.com: a made-up model's game, written to show what a playable result is.</p>
+<script>
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const c=document.getElementById('c'),x=c.getContext('2d'),W=640,H=400;
+const LEVEL=0,HUE='#1971C2',keys={};
+addEventListener('keydown',e=>{keys[e.key]=true;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.key]=false});
+function pos(e){const b=c.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return{x:(p.clientX-b.left)*W/b.width,y:(p.clientY-b.top)*H/b.height}}
+function banner(t,s){x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='700 32px system-ui';x.fillText(t,W/2,H/2);x.font='16px system-ui';x.fillText(s,W/2,H/2+30);x.textAlign='left'}
+function bg(){x.fillStyle=LEVEL===2?'#0B1020':'#000';x.fillRect(0,0,W,H);if(LEVEL===2){x.strokeStyle='rgba(255,255,255,.04)';for(let i=0;i<W;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}}}
+function rect(px,py,w,h,r){if(LEVEL===2){x.beginPath();x.roundRect(px,py,w,h,r);x.fill()}else x.fillRect(px,py,w,h)}
+
+let p,dist,over,hold=false,trail=[];
+const GAP=LEVEL===0?150:LEVEL===1?140:130;
+const mid=d=>H/2+Math.sin(d/180)*70+Math.sin(d/67)*30;
+function reset(){p={y:mid(120),v:0};dist=0;over=false;trail=[]}
+addEventListener('keydown',e=>{if(e.key===' ')hold=true;if(e.key==='r'||e.key==='R')reset()});
+addEventListener('keyup',e=>{if(e.key===' ')hold=false});
+c.addEventListener('mousedown',()=>{if(over)reset();hold=true});addEventListener('mouseup',()=>hold=false);
+c.addEventListener('touchstart',e=>{if(over)reset();hold=true;e.preventDefault()},{passive:false});addEventListener('touchend',()=>hold=false);
+function step(auto){
+  if(over)return;
+  const up=auto?p.y+p.v*8>mid(dist+150):hold;
+  p.v+=up?-0.45:0.4;p.v=Math.max(-6,Math.min(6,p.v));p.y+=p.v;dist+=4;
+  if(LEVEL===2){trail.push(p.y);if(trail.length>30)trail.shift()}
+  const m=mid(dist+120);if(!auto&&(p.y<m-GAP/2+6||p.y>m+GAP/2-6))over=true;
+}
+function draw(){
+  bg();x.fillStyle=LEVEL===2?'#3B2F5C':HUE;
+  for(let i=0;i<=W;i+=8){const m=mid(dist+i);x.fillRect(i,0,8,m-GAP/2);x.fillRect(i,m+GAP/2,8,H)}
+  if(LEVEL===2){x.strokeStyle='rgba(255,212,59,.5)';x.lineWidth=3;x.beginPath();trail.forEach((y,i)=>x.lineTo(120-(trail.length-i)*4,y));x.stroke()}
+  x.fillStyle='#FFD43B';rect(110,p.y-8,26,16,8);x.fillStyle='#0B1020';x.fillRect(128,p.y-4,4,4);
+  if(LEVEL>0){x.font=(LEVEL===2?'600 ':'')+'16px system-ui';x.fillStyle='#CED4DA';x.fillText(Math.floor(dist/10)+' m',16,28)}
+  if(over)banner('Crashed at '+Math.floor(dist/10)+' m','Click or press R to fly again');
+}
+reset();for(let i=0;i<(LEVEL===2?200:120);i++)step(true);
+p.y=mid(dist+120);p.v=0;// start in the middle of the cave
+(function loop(){step(false);draw();requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>

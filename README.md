@@ -1,0 +1,65 @@
+# ai-ranking-aggregator
+
+The site behind **airankingaggregator.com**: it reads personal AI model rankings published with [my-ai-leaderboard](https://github.com/manuelpaulo/my-ai-leaderboard) (format `ranking/0.1`) and puts the models on **one scale per test**, with the uncertainty in view.
+
+It is a static site generator: no database, no server code, no JavaScript in the pages, no runtime dependencies. Node.js 22.18 or newer runs the TypeScript directly.
+
+```sh
+node src/cli.ts all            # fetch every ranking in registry/rankings.json, then build dist/
+node src/cli.ts fetch          # only read the rankings (copies in cache/)
+node src/cli.ts build          # only build the site from cache/
+```
+
+Flags: `--registry <file>` · `--cache <dir>` · `--out <dir>` · `--min-level N0|N1|N2|N3` (default N1) · `--include-examples` (preview with template rankings; every page then says "Example data") · `--json`.
+
+`build` writes into a staging folder, then swaps in only the paths it manages (`index.html`, `assets/`, `data/`, `t/`, `r/`, `_local/`, `examples/`); other files in `--out` are kept.
+
+## Publishing
+
+`scripts/deploy.sh` fetches, builds with the examples and publishes into the web root (`WEBROOT`, and `CHROME_PATH` for the preview image, set in the untracked `scripts/deploy.env`), then gives the web server read access through an ACL (`u:www-data:rX`). A lock stops overlapping runs. Cron runs it hourly:
+
+```
+23 * * * * /path/to/ai-ranking-aggregator/scripts/deploy.sh >> /path/to/ai-ranking-aggregator/cache/deploy.log 2>&1
+```
+
+## Examples
+
+`examples/pelican` and `examples/battle` are the my-ai-leaderboard templates built as sites (made-up models, pictures and votes). The site publishes them under `/examples/` and, with `--include-examples`, shows them with an "Example data" label everywhere; they never link to real models. Rebuild them with `scripts/update-examples.sh [path to my-ai-leaderboard]`.
+
+## How a ranking gets in
+
+1. The author publishes the ranking (`my-ai-leaderboard build`, GitHub Pages).
+2. Its address is added to [`registry/rankings.json`](registry/rankings.json) (the repository is private for now; listing opens later).
+3. The next run reads `ranking.json`, checks it and keeps an exact copy of that version (by SHA-256).
+
+Every ranking in the registry is listed. It enters a scale only when:
+
+- the test is a registry test (`use: canon/...`) and the criterion maps to a registry criterion (`maps_to: canon/...`);
+- the votes are blind, and none are template example votes (`sample:`);
+- the attempts are at least N1 (link to the conversation + exact prompt), by default;
+- its models are linked to the others by comparisons. Groups with no model in common are shown apart, never placed on one scale.
+
+A failed attempt loses to every valid attempt of the same ranking. Models are grouped by the maker's model id plus the declared effort.
+
+## Estimate
+
+Bradley-Terry on all blind pairs (ties half, weak prior), the same model as each ranking's own page, shown as the expected win rate against the others. 95% intervals from a two-level bootstrap: rankings are resampled, then the votes inside each one (votes from one ranking are not independent). Fixed seed. Sorted by the lower end of the interval.
+
+Not yet: Plackett-Luce for orderings, judge severity, registry anchors, family and playlist views, voting on rankings.
+
+## Pages
+
+- `/` tests with the top of each scale, the rankings with their status, method, data.
+- `/t/<test>/` the full scale and the gallery of results from every ranking (images are loaded from the authors' sites; videos show their poster; posts are linked).
+- `/r/<ranking>/` a ranking: author, evidence level, why it is or is not in the scale, its own results.
+- `/data/aggregate.json`, `/data/rankings.json`.
+
+## Development
+
+```sh
+pnpm install          # TypeScript and Node types, for the typecheck only
+pnpm test
+pnpm typecheck
+```
+
+Code: Apache-2.0. Aggregate data: CC-BY-4.0; each ranking's data keeps its author's license.

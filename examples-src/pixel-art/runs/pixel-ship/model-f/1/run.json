@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "pixel-ship",
+  "contender": "model-f",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "f37cf652a7a6442741670548883547cedc069f05958fc3c9c0b980248fa92db0",
+  "artifacts": [
+    {
+      "type": "svg",
+      "path": "result.svg",
+      "sha256": "d7b0fa72cc34c0d4c440eb062719060e6da80c7b44118a9a83971d452522e08e",
+      "alt": "Pixel-art spaceship, drawn as SVG by Model F (example picture)."
+    }
+  ],
+  "latency_s": 55,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:pixel-art"
+}

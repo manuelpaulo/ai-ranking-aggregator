@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "fireworks",
+  "contender": "model-c",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "ceee104af09c4e7d44bb6c21596504a6eba4855e526ef9f018f8486954f6011b",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "90de0fd9261f686727a7cabee45b2d502134b6c9eab49ef4616f35b3d95105eb",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: fireworks over a city, by Model C (example)."
+    }
+  ],
+  "latency_s": 33,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:night-skies"
+}

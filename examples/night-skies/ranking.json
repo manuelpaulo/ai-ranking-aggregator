@@ -1,0 +1,470 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:54.736Z",
+  "example_data": true,
+  "title": "Night skies",
+  "author": {
+    "name": "@user1.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "model-c",
+      "name": "Model C",
+      "model": "example/model-c",
+      "interface": "api",
+      "settings": {
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "model-2",
+      "name": "Model 2",
+      "model": "example/model-2",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-f",
+      "name": "Model F",
+      "model": "example/model-f",
+      "interface": "api"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "aurora",
+      "title": "Northern lights over mountains",
+      "category": "3d-webgl",
+      "prompt": "Make a Three.js scene: northern lights moving slowly over dark mountains, with stars. Record 20 seconds.",
+      "prompt_sha256": "04ceafaf29fd03df9bbf509175f75ddde7a872477e09aad38c71888bd9565d7e",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "fireworks",
+      "title": "Fireworks over a city",
+      "category": "html-ui",
+      "prompt": "Make a canvas animation: fireworks bursting over a city skyline at night. Record 15 seconds.",
+      "prompt_sha256": "ceee104af09c4e7d44bb6c21596504a6eba4855e526ef9f018f8486954f6011b",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "aurora",
+      "contender": "model-2",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "04ceafaf29fd03df9bbf509175f75ddde7a872477e09aad38c71888bd9565d7e",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "8a97a259372769ef2047fdbfbbe2fa1d398d4a6cf3eef3dce792447c3fb734bd",
+          "alt": "A short made-up video: northern lights over mountains, by Model 2 (example).",
+          "poster": "poster.jpg",
+          "url": "runs/aurora/model-2/1/recording.mp4"
+        }
+      ],
+      "latency_s": 36,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:night-skies"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "aurora",
+      "contender": "model-c",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "04ceafaf29fd03df9bbf509175f75ddde7a872477e09aad38c71888bd9565d7e",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "246e242a2c87d2c03a07cf26deac74879204b6ea165a8fb8fb40163b35e82f53",
+          "alt": "A short made-up video: northern lights over mountains, by Model C (example).",
+          "poster": "poster.jpg",
+          "url": "runs/aurora/model-c/1/recording.mp4"
+        }
+      ],
+      "latency_s": 85,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:night-skies"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "aurora",
+      "contender": "model-f",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "04ceafaf29fd03df9bbf509175f75ddde7a872477e09aad38c71888bd9565d7e",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "8f669b41697ac5af150325aa6c489844ead2a203af1e52bd3d392bd29ff482fe",
+          "alt": "A short made-up video: northern lights over mountains, by Model F (example).",
+          "poster": "poster.jpg",
+          "url": "runs/aurora/model-f/1/recording.mp4"
+        }
+      ],
+      "latency_s": 53,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:night-skies"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fireworks",
+      "contender": "model-2",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "ceee104af09c4e7d44bb6c21596504a6eba4855e526ef9f018f8486954f6011b",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "10be48aa0ce9f9ab6935153570628f9b2c265c8acc7a5454ce17df64b23547c1",
+          "alt": "A short made-up video: fireworks over a city, by Model 2 (example).",
+          "poster": "poster.jpg",
+          "url": "runs/fireworks/model-2/1/recording.mp4"
+        }
+      ],
+      "latency_s": 55,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:night-skies"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fireworks",
+      "contender": "model-c",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "ceee104af09c4e7d44bb6c21596504a6eba4855e526ef9f018f8486954f6011b",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "90de0fd9261f686727a7cabee45b2d502134b6c9eab49ef4616f35b3d95105eb",
+          "alt": "A short made-up video: fireworks over a city, by Model C (example).",
+          "poster": "poster.jpg",
+          "url": "runs/fireworks/model-c/1/recording.mp4"
+        }
+      ],
+      "latency_s": 33,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:night-skies"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fireworks",
+      "contender": "model-f",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "ceee104af09c4e7d44bb6c21596504a6eba4855e526ef9f018f8486954f6011b",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "c6791456f0d531fcaadb965a22e610b8eda43989077672a896f42a170e305a9d",
+          "alt": "A short made-up video: fireworks over a city, by Model F (example).",
+          "poster": "poster.jpg",
+          "url": "runs/fireworks/model-f/1/recording.mp4"
+        }
+      ],
+      "latency_s": 56,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:night-skies"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "aurora",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-c#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:11Z"
+    },
+    {
+      "type": "pair",
+      "test": "aurora",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-c#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:22Z"
+    },
+    {
+      "type": "pair",
+      "test": "aurora",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:33Z"
+    },
+    {
+      "type": "pair",
+      "test": "aurora",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:44Z"
+    },
+    {
+      "type": "pair",
+      "test": "aurora",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:55Z"
+    },
+    {
+      "type": "pair",
+      "test": "aurora",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:06Z"
+    },
+    {
+      "type": "pair",
+      "test": "fireworks",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-c#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:17Z"
+    },
+    {
+      "type": "pair",
+      "test": "fireworks",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:28Z"
+    },
+    {
+      "type": "pair",
+      "test": "fireworks",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:39Z"
+    },
+    {
+      "type": "pair",
+      "test": "fireworks",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:50Z"
+    },
+    {
+      "type": "pair",
+      "test": "fireworks",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:01Z"
+    },
+    {
+      "type": "pair",
+      "test": "fireworks",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:12Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "aurora",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-c",
+          "attempt": 1,
+          "status": "ok",
+          "score": 81.2,
+          "lo": 66.4,
+          "hi": 92.9,
+          "win_rate": 87.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-2",
+          "attempt": 1,
+          "status": "ok",
+          "score": 60.3,
+          "lo": 43.2,
+          "hi": 76.3,
+          "win_rate": 62.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-f",
+          "attempt": 1,
+          "status": "ok",
+          "score": 8.6,
+          "lo": 6,
+          "hi": 18.8,
+          "win_rate": 0,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "fireworks",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-2",
+          "attempt": 1,
+          "status": "ok",
+          "score": 81.2,
+          "lo": 67.2,
+          "hi": 92.9,
+          "win_rate": 87.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-c",
+          "attempt": 1,
+          "status": "ok",
+          "score": 60.3,
+          "lo": 40.3,
+          "hi": 76.3,
+          "win_rate": 62.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-f",
+          "attempt": 1,
+          "status": "ok",
+          "score": 8.6,
+          "lo": 6.2,
+          "hi": 19.6,
+          "win_rate": 0,
+          "comparisons": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1116 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:49.912Z",
+  "example_data": true,
+  "title": "My AI tests",
+  "author": {
+    "name": "@user1.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "model-a",
+      "name": "Model A",
+      "model": "example/model-a",
+      "interface": "api",
+      "provider": "example",
+      "settings": {
+        "effort": "high"
+      }
+    },
+    {
+      "id": "model-b",
+      "name": "Model B",
+      "model": "example/model-b",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-c",
+      "name": "Model C",
+      "model": "example/model-c",
+      "interface": "api",
+      "settings": {
+        "effort": "medium"
+      }
+    },
+    {
+      "id": "model-d",
+      "name": "Model D",
+      "model": "example/model-d",
+      "interface": "agent:example-agent@1.0"
+    },
+    {
+      "id": "model-e",
+      "name": "Model E",
+      "model": "example/model-e",
+      "interface": "api",
+      "provider": "local"
+    },
+    {
+      "id": "model-f",
+      "name": "Model F",
+      "model": "example/model-f",
+      "interface": "api",
+      "settings": {
+        "effort": "max"
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "pelican-bicycle",
+      "use": "canon/svg/pelican-bicycle@1",
+      "title": "Pelican riding a bicycle, in SVG",
+      "category": "svg",
+      "prompt": "Generate an SVG of a pelican riding a bicycle",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "a3c81f1f6e3400bbde4e46813ae76014e05c46fba17bd389a2be64a69f2ddccc",
+          "alt": "A white pelican with a big orange beak and pouch pedals a red bicycle, feet on the pedals.",
+          "url": "runs/pelican-bicycle/model-a/1/pelican.svg"
+        }
+      ],
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 2840,
+        "reasoning_tokens": 9120,
+        "cost_usd": 0.21
+      },
+      "latency_s": 41,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pelican"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-b",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "6f7ed83f9f2c15f1fb1b04368ed6de675bc1fbe272a36ce3aae2b469f89863d1",
+          "alt": "A grey-white pelican sits on a blue bicycle; legs reach the frame but not the pedals.",
+          "url": "runs/pelican-bicycle/model-b/1/pelican.svg"
+        }
+      ],
+      "latency_s": 29,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pelican"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-c",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "e6ea27d463a5018a849d5d5498d4d563c960527aab3eddf18083ac3f3a5ef00b",
+          "alt": "A beige pelican on a tilted green bicycle with a smaller back wheel.",
+          "url": "runs/pelican-bicycle/model-c/1/pelican.svg"
+        }
+      ],
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 1210,
+        "cost_usd": 0.06
+      },
+      "latency_s": 18,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pelican"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-d",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "c2cdcfaea88327663b3f0658433200eceaf9f3a646cbaf4235381d8dc7ff92f3",
+          "alt": "A white pelican floating above a purple bicycle, not touching it.",
+          "url": "runs/pelican-bicycle/model-d/1/pelican.svg"
+        }
+      ],
+      "latency_s": 184,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pelican"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-e",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "fdae93196c1bba3e74e3ec3809698c9b99b497fbb5f0e4f2b34a5df9b46cffda",
+          "alt": "Grey blobs for a pelican above a simple two-wheel outline.",
+          "url": "runs/pelican-bicycle/model-e/1/pelican.svg"
+        }
+      ],
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 640,
+        "cost_usd": 0
+      },
+      "latency_s": 12,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pelican"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-f",
+      "attempt": 1,
+      "status": "failed",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [],
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 128000,
+        "reasoning_tokens": 128000,
+        "cost_usd": 1.28
+      },
+      "latency_s": 412,
+      "note": "ran out of tokens without an SVG",
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pelican"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:09.176Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:25.967Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:42.094Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:59.673Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-c#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:12.954Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:21.962Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-d#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:38.415Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:52.427Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:02:02.303Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:02:20.239Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:02:31.260Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:02:46.659Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:02:57.407Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:03:14.840Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:03:28.806Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:03:43.453Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "repeat": true,
+      "session": "example-1",
+      "at": "2026-12-05T19:03:54.283Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:04:06.167Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:04:23.274Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-d#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:04:32.799Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "repeat": true,
+      "session": "example-1",
+      "at": "2026-12-05T19:04:45.077Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:05:01.611Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:05:17.352Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:05:28.593Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:05:39.649Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:05:49.580Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-d#1",
+      "b": "model-e#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:05:59.825Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-c#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:06:17.684Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:06:28.186Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "repeat": true,
+      "session": "example-1",
+      "at": "2026-12-05T19:06:40.021Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:06:55.396Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-c#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:07:08.930Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:07:26.797Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:07:40.367Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:07:54.666Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:08:12.215Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:08:24.675Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:08:41.624Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:08:59.619Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-d#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:09:10.148Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:09:27.543Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-c#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:09:44.051Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:10:01.575Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-d#1",
+      "b": "model-e#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:10:12.919Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:10:28.158Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:10:40.303Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:10:53.113Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:11:05.100Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:11:20.230Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:11:36.176Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:11:49.822Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-d#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:12:03.326Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:12:19.631Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:12:34.314Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-c#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-2",
+      "at": "2026-12-05T19:12:51.880Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:13:04.638Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-c#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-2",
+      "at": "2026-12-05T19:13:22.057Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-c#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "repeat": true,
+      "session": "example-2",
+      "at": "2026-12-05T19:13:35.603Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "repeat": true,
+      "session": "example-2",
+      "at": "2026-12-05T19:13:53.399Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-d#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "repeat": true,
+      "session": "example-2",
+      "at": "2026-12-05T19:14:02.688Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 60,
+      "derived_failure_comparisons": 5,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 74.4,
+          "lo": 59.7,
+          "hi": 88.7,
+          "win_rate": 71.7,
+          "comparisons": 23
+        },
+        {
+          "rank": 2,
+          "contender": "model-b",
+          "attempt": 1,
+          "status": "ok",
+          "score": 73.9,
+          "lo": 59.1,
+          "hi": 87.9,
+          "win_rate": 72.9,
+          "comparisons": 24
+        },
+        {
+          "rank": 3,
+          "contender": "model-c",
+          "attempt": 1,
+          "status": "ok",
+          "score": 64.2,
+          "lo": 50,
+          "hi": 77.6,
+          "win_rate": 59.6,
+          "comparisons": 26
+        },
+        {
+          "rank": 4,
+          "contender": "model-d",
+          "attempt": 1,
+          "status": "ok",
+          "score": 54.4,
+          "lo": 37.7,
+          "hi": 69,
+          "win_rate": 46.2,
+          "comparisons": 26
+        },
+        {
+          "rank": 5,
+          "contender": "model-e",
+          "attempt": 1,
+          "status": "ok",
+          "score": 24.8,
+          "lo": 10.4,
+          "hi": 35.6,
+          "win_rate": 13.5,
+          "comparisons": 26
+        },
+        {
+          "rank": 6,
+          "contender": "model-f",
+          "attempt": 1,
+          "status": "failed",
+          "score": 8.4,
+          "lo": 3.9,
+          "hi": 28.5,
+          "win_rate": 0,
+          "comparisons": 5
+        }
+      ]
+    }
+  ]
+}

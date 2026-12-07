@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "fox-snow",
+  "contender": "model-1",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "04b891299a0397cc151285d6611b511144bd1a410560f58ea2af2ccdd73b5df2",
+  "artifacts": [
+    {
+      "type": "svg",
+      "path": "result.svg",
+      "sha256": "6b91c5dd98bb4dda4404366d8622768071f3dddc8229ee4a1ad985368cc60be9",
+      "alt": "Fox sitting in the snow, drawn as SVG by Model 1 (example picture)."
+    }
+  ],
+  "latency_s": 91,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:svg-animals"
+}

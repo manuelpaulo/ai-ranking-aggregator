@@ -1,0 +1,467 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:53.676Z",
+  "example_data": true,
+  "title": "Cozy 3D scenes",
+  "author": {
+    "name": "@user1.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "model-b",
+      "name": "Model B",
+      "model": "example/model-b",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-2",
+      "name": "Model 2",
+      "model": "example/model-2",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-g",
+      "name": "Model G",
+      "model": "example/model-g",
+      "interface": "api"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "cozy-cabin",
+      "title": "Cozy cabin in the snow",
+      "category": "3d-webgl",
+      "prompt": "Make a Three.js scene: a cozy wooden cabin on a snowy night, with warm light in the windows and a slow camera move. Record 30 seconds.",
+      "prompt_sha256": "21eb3ed5060b79d54dbed191825703ee7f810c41ba151eaf709bc8843617f870",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "rainy-street",
+      "title": "Rainy street at night",
+      "category": "3d-webgl",
+      "prompt": "Make a Three.js scene: a rainy street at night with a street lamp and reflections on the ground. Record 20 seconds.",
+      "prompt_sha256": "c4416a2d0b70c7db3271a776ad0d348661553321c871ac4de14abbb7aa313944",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "cozy-cabin",
+      "contender": "model-2",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "21eb3ed5060b79d54dbed191825703ee7f810c41ba151eaf709bc8843617f870",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "e59f5a5e4694bc38955736290b39d27a0baa1aafd9d07bc9f95929e2d9af5823",
+          "alt": "A short made-up video: cozy cabin in the snow, by Model 2 (example).",
+          "poster": "poster.jpg",
+          "url": "runs/cozy-cabin/model-2/1/recording.mp4"
+        }
+      ],
+      "latency_s": 99,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:cozy-3d-scenes"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "cozy-cabin",
+      "contender": "model-b",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "21eb3ed5060b79d54dbed191825703ee7f810c41ba151eaf709bc8843617f870",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "151069c7aa54c121e87180369d9cd6720e102a80f27ba18e20fff35c299e948d",
+          "alt": "A short made-up video: cozy cabin in the snow, by Model B (example).",
+          "poster": "poster.jpg",
+          "url": "runs/cozy-cabin/model-b/1/recording.mp4"
+        }
+      ],
+      "latency_s": 57,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:cozy-3d-scenes"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "cozy-cabin",
+      "contender": "model-g",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "21eb3ed5060b79d54dbed191825703ee7f810c41ba151eaf709bc8843617f870",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "de2b3249fc805597495a55d1615d5d8868561579fb55ec7a65d0d8fa46717790",
+          "alt": "A short made-up video: cozy cabin in the snow, by Model G (example).",
+          "poster": "poster.jpg",
+          "url": "runs/cozy-cabin/model-g/1/recording.mp4"
+        }
+      ],
+      "latency_s": 67,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:cozy-3d-scenes"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "rainy-street",
+      "contender": "model-2",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "c4416a2d0b70c7db3271a776ad0d348661553321c871ac4de14abbb7aa313944",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "f6446eb91852e18715e640af715b32f6498f54f902347c2c374ad1a7efc727d1",
+          "alt": "A short made-up video: rainy street at night, by Model 2 (example).",
+          "poster": "poster.jpg",
+          "url": "runs/rainy-street/model-2/1/recording.mp4"
+        }
+      ],
+      "latency_s": 59,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:cozy-3d-scenes"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "rainy-street",
+      "contender": "model-b",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "c4416a2d0b70c7db3271a776ad0d348661553321c871ac4de14abbb7aa313944",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "fb1466c1d185668e1921fe770325f8b2a6762cacab061ded560235b5d69e15d5",
+          "alt": "A short made-up video: rainy street at night, by Model B (example).",
+          "poster": "poster.jpg",
+          "url": "runs/rainy-street/model-b/1/recording.mp4"
+        }
+      ],
+      "latency_s": 80,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:cozy-3d-scenes"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "rainy-street",
+      "contender": "model-g",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "c4416a2d0b70c7db3271a776ad0d348661553321c871ac4de14abbb7aa313944",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "recording.mp4",
+          "sha256": "5ef1da80436085a5f8810af49aea74cb7439aed1bd38abdfb9fd3b4dd2ed99e4",
+          "alt": "A short made-up video: rainy street at night, by Model G (example).",
+          "poster": "poster.jpg",
+          "url": "runs/rainy-street/model-g/1/recording.mp4"
+        }
+      ],
+      "latency_s": 42,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:cozy-3d-scenes"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-b#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:11Z"
+    },
+    {
+      "type": "pair",
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-b#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:22Z"
+    },
+    {
+      "type": "pair",
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:33Z"
+    },
+    {
+      "type": "pair",
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:44Z"
+    },
+    {
+      "type": "pair",
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:55Z"
+    },
+    {
+      "type": "pair",
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:06Z"
+    },
+    {
+      "type": "pair",
+      "test": "rainy-street",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-b#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:17Z"
+    },
+    {
+      "type": "pair",
+      "test": "rainy-street",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-b#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:28Z"
+    },
+    {
+      "type": "pair",
+      "test": "rainy-street",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:39Z"
+    },
+    {
+      "type": "pair",
+      "test": "rainy-street",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-2#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:50Z"
+    },
+    {
+      "type": "pair",
+      "test": "rainy-street",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:01Z"
+    },
+    {
+      "type": "pair",
+      "test": "rainy-street",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:12Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "cozy-cabin",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-g",
+          "attempt": 1,
+          "status": "ok",
+          "score": 71.3,
+          "lo": 27.6,
+          "hi": 93.5,
+          "win_rate": 75,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-2",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 9.4,
+          "hi": 92,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-b",
+          "attempt": 1,
+          "status": "ok",
+          "score": 28.7,
+          "lo": 6.8,
+          "hi": 72.4,
+          "win_rate": 25,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "rainy-street",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-b",
+          "attempt": 1,
+          "status": "ok",
+          "score": 60.7,
+          "lo": 25.4,
+          "hi": 90.6,
+          "win_rate": 62.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-2",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 9.6,
+          "hi": 92,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-g",
+          "attempt": 1,
+          "status": "ok",
+          "score": 39.3,
+          "lo": 9.4,
+          "hi": 74.6,
+          "win_rate": 37.5,
+          "comparisons": 4
+        }
+      ]
+    }
+  ]
+}

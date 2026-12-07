@@ -1,0 +1,665 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:57.921Z",
+  "example_data": true,
+  "title": "SVG animals",
+  "author": {
+    "name": "@user2.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "model-e",
+      "name": "Model E",
+      "model": "example/model-e",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-1",
+      "name": "Model 1",
+      "model": "example/model-1",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-a",
+      "name": "Model A",
+      "model": "example/model-a",
+      "interface": "api",
+      "settings": {
+        "effort": "high"
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "fox-snow",
+      "title": "Fox sitting in the snow",
+      "category": "svg",
+      "prompt": "Generate an SVG of a fox sitting in the snow.",
+      "prompt_sha256": "04b891299a0397cc151285d6611b511144bd1a410560f58ea2af2ccdd73b5df2",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "owl-branch",
+      "title": "Owl on a branch at night",
+      "category": "svg",
+      "prompt": "Generate an SVG of an owl on a branch at night.",
+      "prompt_sha256": "80d4edd991bdebffff5b0085c952dfced39148a49b115add6639533d61d356f8",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "pelican-bicycle",
+      "use": "canon/svg/pelican-bicycle@1",
+      "title": "Pelican riding a bicycle, in SVG",
+      "category": "svg",
+      "prompt": "Generate an SVG of a pelican riding a bicycle",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fox-snow",
+      "contender": "model-1",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "04b891299a0397cc151285d6611b511144bd1a410560f58ea2af2ccdd73b5df2",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "6b91c5dd98bb4dda4404366d8622768071f3dddc8229ee4a1ad985368cc60be9",
+          "alt": "Fox sitting in the snow, drawn as SVG by Model 1 (example picture).",
+          "url": "runs/fox-snow/model-1/1/result.svg"
+        }
+      ],
+      "latency_s": 91,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fox-snow",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "04b891299a0397cc151285d6611b511144bd1a410560f58ea2af2ccdd73b5df2",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "3389f58a21c86b2f3f8605036021c7a66be9e1e82c0116f478e7ab69d897bafb",
+          "alt": "Fox sitting in the snow, drawn as SVG by Model A (example picture).",
+          "url": "runs/fox-snow/model-a/1/result.svg"
+        }
+      ],
+      "latency_s": 39,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fox-snow",
+      "contender": "model-e",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "04b891299a0397cc151285d6611b511144bd1a410560f58ea2af2ccdd73b5df2",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "0ffc7b30579edb01127713f773ebf18fcfb25165c8546c8b9120994ff707cb24",
+          "alt": "Fox sitting in the snow, drawn as SVG by Model E (example picture).",
+          "url": "runs/fox-snow/model-e/1/result.svg"
+        }
+      ],
+      "latency_s": 26,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "owl-branch",
+      "contender": "model-1",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "80d4edd991bdebffff5b0085c952dfced39148a49b115add6639533d61d356f8",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "697e43793c62e7d41e00639421d8c0dcef30aa0ea24e36cf7396ab0cb3687606",
+          "alt": "Owl on a branch at night, drawn as SVG by Model 1 (example picture).",
+          "url": "runs/owl-branch/model-1/1/result.svg"
+        }
+      ],
+      "latency_s": 49,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "owl-branch",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "80d4edd991bdebffff5b0085c952dfced39148a49b115add6639533d61d356f8",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "5ea13ece5c1c705e718772eb80cdfa3b6bbfa7b98303aac4a918e911c4790afe",
+          "alt": "Owl on a branch at night, drawn as SVG by Model A (example picture).",
+          "url": "runs/owl-branch/model-a/1/result.svg"
+        }
+      ],
+      "latency_s": 85,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "owl-branch",
+      "contender": "model-e",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "80d4edd991bdebffff5b0085c952dfced39148a49b115add6639533d61d356f8",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "769c7b441e67ff420f992cf2217ad8e4681929c41065205f87f636836f364d7e",
+          "alt": "Owl on a branch at night, drawn as SVG by Model E (example picture).",
+          "url": "runs/owl-branch/model-e/1/result.svg"
+        }
+      ],
+      "latency_s": 105,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-1",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "e6ea27d463a5018a849d5d5498d4d563c960527aab3eddf18083ac3f3a5ef00b",
+          "alt": "A pelican on a bicycle, by Model 1 (example picture).",
+          "url": "runs/pelican-bicycle/model-1/1/pelican.svg"
+        }
+      ],
+      "latency_s": 63,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "a3c81f1f6e3400bbde4e46813ae76014e05c46fba17bd389a2be64a69f2ddccc",
+          "alt": "A pelican on a bicycle, by Model A (example picture).",
+          "url": "runs/pelican-bicycle/model-a/1/pelican.svg"
+        }
+      ],
+      "latency_s": 34,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "model-e",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "fdae93196c1bba3e74e3ec3809698c9b99b497fbb5f0e4f2b34a5df9b46cffda",
+          "alt": "A pelican on a bicycle, by Model E (example picture).",
+          "url": "runs/pelican-bicycle/model-e/1/pelican.svg"
+        }
+      ],
+      "latency_s": 97,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:svg-animals"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "fox-snow",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-a#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:11Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-snow",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-a#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:22Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-snow",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-e#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:33Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-snow",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:44Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-snow",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:55Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-snow",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:06Z"
+    },
+    {
+      "type": "pair",
+      "test": "owl-branch",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-a#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:17Z"
+    },
+    {
+      "type": "pair",
+      "test": "owl-branch",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-a#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:28Z"
+    },
+    {
+      "type": "pair",
+      "test": "owl-branch",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-e#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:39Z"
+    },
+    {
+      "type": "pair",
+      "test": "owl-branch",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:50Z"
+    },
+    {
+      "type": "pair",
+      "test": "owl-branch",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:01Z"
+    },
+    {
+      "type": "pair",
+      "test": "owl-branch",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:12Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-a#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:23Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-a#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:34Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-e#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:45Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-1#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:56Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:03:07Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-e#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:03:18Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "fox-snow",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 10,
+          "hi": 92,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-e",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 9.4,
+          "hi": 90.6,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-1",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 9.4,
+          "hi": 91.3,
+          "win_rate": 50,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "owl-branch",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-1",
+          "attempt": 1,
+          "status": "ok",
+          "score": 71.3,
+          "lo": 24,
+          "hi": 94,
+          "win_rate": 75,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 9.4,
+          "hi": 90.6,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-e",
+          "attempt": 1,
+          "status": "ok",
+          "score": 28.7,
+          "lo": 6,
+          "hi": 76.1,
+          "win_rate": 25,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 91.4,
+          "lo": 80.3,
+          "hi": 94,
+          "win_rate": 100,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-1",
+          "attempt": 1,
+          "status": "ok",
+          "score": 39.7,
+          "lo": 23.7,
+          "hi": 56.9,
+          "win_rate": 37.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-e",
+          "attempt": 1,
+          "status": "ok",
+          "score": 18.8,
+          "lo": 7.1,
+          "hi": 33.6,
+          "win_rate": 12.5,
+          "comparisons": 4
+        }
+      ]
+    }
+  ]
+}

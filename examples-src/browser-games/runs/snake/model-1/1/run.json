@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "snake",
+  "contender": "model-1",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "f1bcf9a51a76d5c0bc7c3744ef910434095f33a25fb6546127f1e939977b0b43",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "2612652dc0c83c810bafb4d615641129af33c19a1da8fe4a58167d4b073e2b8e",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: snake in one html file, by Model 1 (example)."
+    }
+  ],
+  "latency_s": 106,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:browser-games"
+}

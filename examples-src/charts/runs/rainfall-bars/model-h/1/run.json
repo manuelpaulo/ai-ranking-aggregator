@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "rainfall-bars",
+  "contender": "model-h",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "2a85face4ed1489350483364c38dbf3144d167addd2b27eaeb68c861fadc71e2",
+  "artifacts": [
+    {
+      "type": "svg",
+      "path": "result.svg",
+      "sha256": "a095a5e3614f616a8a31b4d5476a679c05a95f65619c2de919e4487ac510652b",
+      "alt": "Bar chart of monthly rainfall, drawn as SVG by Model H (example picture)."
+    }
+  ],
+  "latency_s": 81,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:charts"
+}

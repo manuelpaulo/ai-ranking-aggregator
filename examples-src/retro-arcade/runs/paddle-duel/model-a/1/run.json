@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "paddle-duel",
+  "contender": "model-a",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "b6553881220aa1e77a38cdc124e3c5eb67c98735aa262188da36f810678b829f",
+  "artifacts": [
+    {
+      "type": "link",
+      "url": "https://airankingaggregator.com/examples/retro-arcade/play/paddle-duel-model-a.html",
+      "platform": "other",
+      "playable": true,
+      "preview": {
+        "path": "preview.png",
+        "sha256": "1fa6c141202027107c4912b9b52474849284317760f6ba559160be31811b748c"
+      },
+      "title": "Play Model A's paddle duel",
+      "alt": "Screenshot of paddle duel by Model A (example)."
+    }
+  ],
+  "latency_s": 73,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:retro-arcade"
+}

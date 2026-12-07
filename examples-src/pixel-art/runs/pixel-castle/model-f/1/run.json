@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "pixel-castle",
+  "contender": "model-f",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "b8518b6628dd5db79f84cb994bf0793f2356a3af5ca470eaae72cee4a77684a6",
+  "artifacts": [
+    {
+      "type": "svg",
+      "path": "result.svg",
+      "sha256": "63f12c1f603cd09cd35331c75b391337e6ad2d980c8d5955c7ab02675d09dbc0",
+      "alt": "Pixel-art castle, drawn as SVG by Model F (example picture)."
+    }
+  ],
+  "latency_s": 57,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:pixel-art"
+}

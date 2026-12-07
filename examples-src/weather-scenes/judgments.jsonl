@@ -1,0 +1,12 @@
+{"type":"pair","test":"thunderstorm","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-b#1","winner":"b","blind":true,"left":"a","session":"example-1","at":"2026-12-05T20:00:11Z"}
+{"type":"pair","test":"thunderstorm","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-b#1","winner":"a","blind":true,"left":"b","session":"example-1","at":"2026-12-05T20:00:22Z"}
+{"type":"pair","test":"thunderstorm","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-c#1","winner":"b","blind":true,"left":"a","session":"example-1","at":"2026-12-05T20:00:33Z"}
+{"type":"pair","test":"thunderstorm","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-c#1","winner":"b","blind":true,"left":"b","session":"example-1","at":"2026-12-05T20:00:44Z"}
+{"type":"pair","test":"thunderstorm","criterion":"preference","judge":"sample:template","a":"model-b#1","b":"model-c#1","winner":"b","blind":true,"left":"a","session":"example-1","at":"2026-12-05T20:00:55Z"}
+{"type":"pair","test":"thunderstorm","criterion":"preference","judge":"sample:template","a":"model-b#1","b":"model-c#1","winner":"b","blind":true,"left":"a","session":"example-1","at":"2026-12-05T20:01:06Z"}
+{"type":"pair","test":"sunrise-sea","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-b#1","winner":"a","blind":true,"left":"b","session":"example-1","at":"2026-12-05T20:01:17Z"}
+{"type":"pair","test":"sunrise-sea","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-b#1","winner":"a","blind":true,"left":"a","session":"example-1","at":"2026-12-05T20:01:28Z"}
+{"type":"pair","test":"sunrise-sea","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-c#1","winner":"b","blind":true,"left":"b","session":"example-1","at":"2026-12-05T20:01:39Z"}
+{"type":"pair","test":"sunrise-sea","criterion":"preference","judge":"sample:template","a":"model-1#1","b":"model-c#1","winner":"b","blind":true,"left":"b","session":"example-1","at":"2026-12-05T20:01:50Z"}
+{"type":"pair","test":"sunrise-sea","criterion":"preference","judge":"sample:template","a":"model-b#1","b":"model-c#1","winner":"a","blind":true,"left":"a","session":"example-1","at":"2026-12-05T20:02:01Z"}
+{"type":"pair","test":"sunrise-sea","criterion":"preference","judge":"sample:template","a":"model-b#1","b":"model-c#1","winner":"tie","blind":true,"left":"b","session":"example-1","at":"2026-12-05T20:02:12Z"}

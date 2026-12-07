@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "aurora",
+  "contender": "model-2",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "04ceafaf29fd03df9bbf509175f75ddde7a872477e09aad38c71888bd9565d7e",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "8a97a259372769ef2047fdbfbbe2fa1d398d4a6cf3eef3dce792447c3fb734bd",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: northern lights over mountains, by Model 2 (example)."
+    }
+  ],
+  "latency_s": 36,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:night-skies"
+}

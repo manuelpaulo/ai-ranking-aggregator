@@ -1,0 +1,464 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:55.790Z",
+  "example_data": true,
+  "title": "Pixel art",
+  "author": {
+    "name": "@user3.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "model-f",
+      "name": "Model F",
+      "model": "example/model-f",
+      "interface": "api"
+    },
+    {
+      "id": "model-a",
+      "name": "Model A",
+      "model": "example/model-a",
+      "interface": "api",
+      "settings": {
+        "effort": "high"
+      }
+    },
+    {
+      "id": "model-h",
+      "name": "Model H",
+      "model": "example/model-h",
+      "interface": "agent:example-agent@1.0"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "pixel-castle",
+      "title": "Pixel-art castle",
+      "category": "svg",
+      "prompt": "Generate an SVG pixel-art castle on a 32×18 grid, with towers and flags.",
+      "prompt_sha256": "b8518b6628dd5db79f84cb994bf0793f2356a3af5ca470eaae72cee4a77684a6",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "pixel-ship",
+      "title": "Pixel-art spaceship",
+      "category": "svg",
+      "prompt": "Generate an SVG pixel-art spaceship flying among stars, on a 32×18 grid.",
+      "prompt_sha256": "f37cf652a7a6442741670548883547cedc069f05958fc3c9c0b980248fa92db0",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pixel-castle",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b8518b6628dd5db79f84cb994bf0793f2356a3af5ca470eaae72cee4a77684a6",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "b72fdddf9b7f45f92a961ac465e783eee2c25a5236dcb007cb4d404f589025eb",
+          "alt": "Pixel-art castle, drawn as SVG by Model A (example picture).",
+          "url": "runs/pixel-castle/model-a/1/result.svg"
+        }
+      ],
+      "latency_s": 84,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pixel-art"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pixel-castle",
+      "contender": "model-f",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b8518b6628dd5db79f84cb994bf0793f2356a3af5ca470eaae72cee4a77684a6",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "63f12c1f603cd09cd35331c75b391337e6ad2d980c8d5955c7ab02675d09dbc0",
+          "alt": "Pixel-art castle, drawn as SVG by Model F (example picture).",
+          "url": "runs/pixel-castle/model-f/1/result.svg"
+        }
+      ],
+      "latency_s": 57,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pixel-art"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pixel-castle",
+      "contender": "model-h",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b8518b6628dd5db79f84cb994bf0793f2356a3af5ca470eaae72cee4a77684a6",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "71c545b7e0e3b14f790d06af8ae20c1f24a63b58c245499ca4841afa43c40347",
+          "alt": "Pixel-art castle, drawn as SVG by Model H (example picture).",
+          "url": "runs/pixel-castle/model-h/1/result.svg"
+        }
+      ],
+      "latency_s": 85,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pixel-art"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pixel-ship",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "f37cf652a7a6442741670548883547cedc069f05958fc3c9c0b980248fa92db0",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "f83cc5d69ab49a2664aef792fec1a57534a10b295b649bab3118a67bc30e4692",
+          "alt": "Pixel-art spaceship, drawn as SVG by Model A (example picture).",
+          "url": "runs/pixel-ship/model-a/1/result.svg"
+        }
+      ],
+      "latency_s": 31,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pixel-art"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pixel-ship",
+      "contender": "model-f",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "f37cf652a7a6442741670548883547cedc069f05958fc3c9c0b980248fa92db0",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "d7b0fa72cc34c0d4c440eb062719060e6da80c7b44118a9a83971d452522e08e",
+          "alt": "Pixel-art spaceship, drawn as SVG by Model F (example picture).",
+          "url": "runs/pixel-ship/model-f/1/result.svg"
+        }
+      ],
+      "latency_s": 55,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pixel-art"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pixel-ship",
+      "contender": "model-h",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "f37cf652a7a6442741670548883547cedc069f05958fc3c9c0b980248fa92db0",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "result.svg",
+          "sha256": "3fa82b941bdf296243a26772cad9b431a52a1fbe1f74da26924922e197015255",
+          "alt": "Pixel-art spaceship, drawn as SVG by Model H (example picture).",
+          "url": "runs/pixel-ship/model-h/1/result.svg"
+        }
+      ],
+      "latency_s": 48,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:pixel-art"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:11Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-f#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:22Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-h#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:33Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-h#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:44Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-f#1",
+      "b": "model-h#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:55Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-f#1",
+      "b": "model-h#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:06Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-f#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:17Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-f#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:28Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-h#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:39Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-h#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:50Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-f#1",
+      "b": "model-h#1",
+      "winner": "b",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:01Z"
+    },
+    {
+      "type": "pair",
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-f#1",
+      "b": "model-h#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:12Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "pixel-castle",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-h",
+          "attempt": 1,
+          "status": "ok",
+          "score": 71.1,
+          "lo": 33.6,
+          "hi": 92.8,
+          "win_rate": 75,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 60.5,
+          "lo": 29.8,
+          "hi": 92,
+          "win_rate": 62.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-f",
+          "attempt": 1,
+          "status": "ok",
+          "score": 18.4,
+          "lo": 6,
+          "hi": 44.7,
+          "win_rate": 12.5,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "pixel-ship",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-h",
+          "attempt": 1,
+          "status": "ok",
+          "score": 71.3,
+          "lo": 27.6,
+          "hi": 93.5,
+          "win_rate": 75,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 9.4,
+          "hi": 92,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-f",
+          "attempt": 1,
+          "status": "ok",
+          "score": 28.7,
+          "lo": 6.8,
+          "hi": 72.4,
+          "win_rate": 25,
+          "comparisons": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "rainy-street",
+  "contender": "model-b",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "c4416a2d0b70c7db3271a776ad0d348661553321c871ac4de14abbb7aa313944",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "fb1466c1d185668e1921fe770325f8b2a6762cacab061ded560235b5d69e15d5",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: rainy street at night, by Model B (example)."
+    }
+  ],
+  "latency_s": 80,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:cozy-3d-scenes"
+}

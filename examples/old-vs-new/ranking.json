@@ -1,0 +1,520 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:50.840Z",
+  "example_data": true,
+  "title": "Old vs new",
+  "author": {
+    "name": "@user1.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "old",
+      "name": "Model 1",
+      "model": "example/model-1",
+      "interface": "chat-app"
+    },
+    {
+      "id": "new",
+      "name": "Model 2",
+      "model": "example/model-2",
+      "interface": "chat-app"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "pelican-bicycle",
+      "use": "canon/svg/pelican-bicycle@1",
+      "title": "Pelican riding a bicycle, in SVG",
+      "category": "svg",
+      "prompt": "Generate an SVG of a pelican riding a bicycle",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "fox-skateboard",
+      "title": "Fox on a skateboard",
+      "category": "svg",
+      "prompt": "Draw an SVG of a fox riding a skateboard.",
+      "prompt_sha256": "e2aad882b4b8b5390d40a1169624764a35443896bc8fe31b5c27fdb6e805d23b",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "bouncing-ball",
+      "title": "Bouncing ball video",
+      "category": "video",
+      "prompt": "Make a 4-second video of a ball bouncing across the floor, with realistic physics.",
+      "prompt_sha256": "ff9bd8a4d20e0cbf9405cd81459b6a76281ed0450fe404730801cc36a46716d8",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "lighthouse",
+      "title": "Lighthouse at night",
+      "category": "svg",
+      "prompt": "Draw an SVG of a lighthouse at night, with its beam over the sea.",
+      "prompt_sha256": "bb657d07cc698660e05f01c4c34ed0d62fbb168047f480f9763c6c0580594eab",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "bouncing-ball",
+      "contender": "new",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "ff9bd8a4d20e0cbf9405cd81459b6a76281ed0450fe404730801cc36a46716d8",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "ball.mp4",
+          "sha256": "9f6541080b940629d778442038332ce25e1bc7015e9490b8f1212a2b5604016a",
+          "alt": "An orange ball bounces across the floor, each bounce lower than the last.",
+          "poster": "poster.jpg",
+          "url": "runs/bouncing-ball/new/1/ball.mp4"
+        }
+      ],
+      "latency_s": 92,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "bouncing-ball",
+      "contender": "old",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "ff9bd8a4d20e0cbf9405cd81459b6a76281ed0450fe404730801cc36a46716d8",
+      "artifacts": [
+        {
+          "type": "video",
+          "path": "ball.mp4",
+          "sha256": "5b2933f6defcb8912d60512da83596b396f4cbb9fdfa9cf27b3b13f8cabd86b3",
+          "alt": "An orange square slides left and right at one height, never touching the floor.",
+          "poster": "poster.jpg",
+          "url": "runs/bouncing-ball/old/1/ball.mp4"
+        }
+      ],
+      "latency_s": 64,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fox-skateboard",
+      "contender": "new",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "e2aad882b4b8b5390d40a1169624764a35443896bc8fe31b5c27fdb6e805d23b",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "fox.svg",
+          "sha256": "01146bb6317a036fcc896cedb2ef0609e1e7b270939186b78f399ad9e899c584",
+          "alt": "An orange fox with a white belly and bushy tail stands on a blue skateboard, paws on the deck.",
+          "url": "runs/fox-skateboard/new/1/fox.svg"
+        }
+      ],
+      "latency_s": 31,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "fox-skateboard",
+      "contender": "old",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "e2aad882b4b8b5390d40a1169624764a35443896bc8fe31b5c27fdb6e805d23b",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "fox.svg",
+          "sha256": "b8d662825f0689ef85638a935d705c5c4f65fa77af1ddc4d792829b84069ff75",
+          "alt": "An orange oval fox floats above a brown board with two wheels.",
+          "url": "runs/fox-skateboard/old/1/fox.svg"
+        }
+      ],
+      "latency_s": 15,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "lighthouse",
+      "contender": "new",
+      "attempt": 1,
+      "status": "timeout",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "bb657d07cc698660e05f01c4c34ed0d62fbb168047f480f9763c6c0580594eab",
+      "artifacts": [],
+      "latency_s": 600,
+      "note": "no answer after 10 minutes",
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "lighthouse",
+      "contender": "old",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "bb657d07cc698660e05f01c4c34ed0d62fbb168047f480f9763c6c0580594eab",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "lighthouse.svg",
+          "sha256": "c4c76d9cb1d77b82e73c006e9ea0e43007e462ac3dc062fa47040914732867d1",
+          "alt": "A red and white lighthouse under a moon and stars, its yellow beam crossing the night sky over the sea.",
+          "url": "runs/lighthouse/old/1/lighthouse.svg"
+        }
+      ],
+      "latency_s": 19,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "new",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "5ca1f8d86276ab8c71bf5775d3ce27408b006e787a1b365e5c5c2fd5e3c74d65",
+          "alt": "A white pelican with a big orange beak and pouch pedals a teal bicycle, feet on the pedals.",
+          "url": "runs/pelican-bicycle/new/1/pelican.svg"
+        }
+      ],
+      "latency_s": 38,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "pelican-bicycle",
+      "contender": "old",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+      "artifacts": [
+        {
+          "type": "svg",
+          "path": "pelican.svg",
+          "sha256": "e6ea27d463a5018a849d5d5498d4d563c960527aab3eddf18083ac3f3a5ef00b",
+          "alt": "A beige pelican on a tilted green bicycle with a smaller back wheel.",
+          "url": "runs/pelican-bicycle/old/1/pelican.svg"
+        }
+      ],
+      "latency_s": 22,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:battle"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:12Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:24Z"
+    },
+    {
+      "type": "pair",
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:36Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-skateboard",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:00:48Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-skateboard",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "b",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:00Z"
+    },
+    {
+      "type": "pair",
+      "test": "fox-skateboard",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:12Z"
+    },
+    {
+      "type": "pair",
+      "test": "bouncing-ball",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:24Z"
+    },
+    {
+      "type": "pair",
+      "test": "bouncing-ball",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "tie",
+      "blind": true,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:36Z"
+    },
+    {
+      "type": "pair",
+      "test": "bouncing-ball",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "new#1",
+      "b": "old#1",
+      "winner": "a",
+      "blind": true,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T19:01:48Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "pelican-bicycle",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 3,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "new",
+          "attempt": 1,
+          "status": "ok",
+          "score": 91.2,
+          "lo": 91.2,
+          "hi": 91.2,
+          "win_rate": 100,
+          "comparisons": 3
+        },
+        {
+          "rank": 2,
+          "contender": "old",
+          "attempt": 1,
+          "status": "ok",
+          "score": 8.8,
+          "lo": 8.8,
+          "hi": 8.8,
+          "win_rate": 0,
+          "comparisons": 3
+        }
+      ]
+    },
+    {
+      "test": "fox-skateboard",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 3,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "new",
+          "attempt": 1,
+          "status": "ok",
+          "score": 64.2,
+          "lo": 8.8,
+          "hi": 91.2,
+          "win_rate": 66.7,
+          "comparisons": 3
+        },
+        {
+          "rank": 2,
+          "contender": "old",
+          "attempt": 1,
+          "status": "ok",
+          "score": 35.8,
+          "lo": 8.8,
+          "hi": 91.2,
+          "win_rate": 33.3,
+          "comparisons": 3
+        }
+      ]
+    },
+    {
+      "test": "bouncing-ball",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 3,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "new",
+          "attempt": 1,
+          "status": "ok",
+          "score": 78.2,
+          "lo": 50,
+          "hi": 91.2,
+          "win_rate": 83.3,
+          "comparisons": 3
+        },
+        {
+          "rank": 2,
+          "contender": "old",
+          "attempt": 1,
+          "status": "ok",
+          "score": 21.8,
+          "lo": 8.8,
+          "hi": 50,
+          "win_rate": 16.7,
+          "comparisons": 3
+        }
+      ]
+    },
+    {
+      "test": "lighthouse",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 0,
+      "derived_failure_comparisons": 1,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "old",
+          "attempt": 1,
+          "status": "ok",
+          "score": 81.9,
+          "lo": 81.9,
+          "hi": 81.9,
+          "win_rate": 100,
+          "comparisons": 1
+        },
+        {
+          "rank": 2,
+          "contender": "new",
+          "attempt": 1,
+          "status": "timeout",
+          "score": 18.1,
+          "lo": 18.1,
+          "hi": 18.1,
+          "win_rate": 0,
+          "comparisons": 1
+        }
+      ]
+    }
+  ]
+}

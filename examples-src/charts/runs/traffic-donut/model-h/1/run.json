@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "traffic-donut",
+  "contender": "model-h",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "6171a1f94a1a5e2e2459c18b9adc5a082a3187a95dbf0169ad89508f9a392ba8",
+  "artifacts": [
+    {
+      "type": "svg",
+      "path": "result.svg",
+      "sha256": "8d400c993d9749dc9a1d07668413bea000c69fab0c775298134a5d5990e57b95",
+      "alt": "Donut chart of traffic by device, drawn as SVG by Model H (example picture)."
+    }
+  ],
+  "latency_s": 56,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:charts"
+}

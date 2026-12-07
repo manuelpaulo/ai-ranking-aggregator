@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/ranking.schema.json
+#
+# EXAMPLE DATA for airankingaggregator.com. The models, the pictures and the
+# votes are made up. The short videos are drawn scenes standing in for the
+# screen recordings people post on X and YouTube.
+spec: ranking/0.1
+title: Cozy 3D scenes
+description: "Example ranking: cozy 3D scenes made with Three.js, recorded as short videos."
+author:
+  name: "@user1.demo"
+  x: "@example"
+license:
+  data: CC-BY-4.0
+  artifacts: CC-BY-4.0
+disclosures:
+  early_access: []
+  sponsored: false
+  affiliation: null
+
+contenders:
+  - id: model-b
+    name: Model B
+    model: example/model-b
+    interface: chat-app
+  - id: model-2
+    name: Model 2
+    model: example/model-2
+    interface: chat-app
+  - id: model-g
+    name: Model G
+    model: example/model-g
+    interface: api
+
+tests:
+  - id: cozy-cabin
+    title: Cozy cabin in the snow
+    prompt: prompts/cozy-cabin.md
+    category: 3d-webgl
+    attempts: 1
+    selection: first
+  - id: rainy-street
+    title: Rainy street at night
+    prompt: prompts/rainy-street.md
+    category: 3d-webgl
+    attempts: 1
+    selection: first
+
+criteria:
+  - id: preference
+    maps_to: canon/overall.preference
+
+judging:
+  mode: blind-pairwise
+  repeat_pairs: 0.1
+  pairs_per_session: 30
+
+page:
+  layout: leaderboard
+
+theme:
+  preset: gallery
+  accent: "#0E7490"

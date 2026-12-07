@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "cozy-cabin",
+  "contender": "model-2",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "21eb3ed5060b79d54dbed191825703ee7f810c41ba151eaf709bc8843617f870",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "e59f5a5e4694bc38955736290b39d27a0baa1aafd9d07bc9f95929e2d9af5823",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: cozy cabin in the snow, by Model 2 (example)."
+    }
+  ],
+  "latency_s": 99,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:cozy-3d-scenes"
+}

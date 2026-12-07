@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/ranking.schema.json
+#
+# EXAMPLE DATA for airankingaggregator.com. The models, the pictures and the
+# votes are made up. The short videos are drawn scenes standing in for the
+# screen recordings people post on X and YouTube.
+spec: ranking/0.1
+title: Weather scenes
+description: "Example ranking: weather scenes made as animations, recorded as short videos."
+author:
+  name: "@user3.demo"
+  x: "@example"
+license:
+  data: CC-BY-4.0
+  artifacts: CC-BY-4.0
+disclosures:
+  early_access: []
+  sponsored: false
+  affiliation: null
+
+contenders:
+  - id: model-c
+    name: Model C
+    model: example/model-c
+    interface: api
+    settings: { effort: medium }
+  - id: model-b
+    name: Model B
+    model: example/model-b
+    interface: chat-app
+  - id: model-1
+    name: Model 1
+    model: example/model-1
+    interface: chat-app
+
+tests:
+  - id: thunderstorm
+    title: Thunderstorm over a farm
+    prompt: prompts/thunderstorm.md
+    category: html-ui
+    attempts: 1
+    selection: first
+  - id: sunrise-sea
+    title: Sunrise over the sea
+    prompt: prompts/sunrise-sea.md
+    category: 3d-webgl
+    attempts: 1
+    selection: first
+
+criteria:
+  - id: preference
+    maps_to: canon/overall.preference
+
+judging:
+  mode: blind-pairwise
+  repeat_pairs: 0.1
+  pairs_per_session: 30
+
+page:
+  layout: leaderboard
+
+theme:
+  preset: gallery
+  accent: "#2B8A3E"

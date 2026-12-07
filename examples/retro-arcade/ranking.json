@@ -1,0 +1,718 @@
+{
+  "spec": "ranking/0.1",
+  "generator": "my-ai-leaderboard@0.1.0",
+  "generated_at": "2026-12-07T04:07:56.816Z",
+  "example_data": true,
+  "title": "Retro arcade",
+  "author": {
+    "name": "@user2.demo",
+    "x": "@example"
+  },
+  "license": {
+    "data": "CC-BY-4.0",
+    "artifacts": "CC-BY-4.0"
+  },
+  "disclosures": {
+    "early_access": [],
+    "sponsored": false,
+    "affiliation": null
+  },
+  "trust_level": "N0",
+  "models_list": null,
+  "contenders": [
+    {
+      "id": "model-b",
+      "name": "Model B",
+      "model": "example/model-b",
+      "interface": "chat-app"
+    },
+    {
+      "id": "model-a",
+      "name": "Model A",
+      "model": "example/model-a",
+      "interface": "api",
+      "settings": {
+        "effort": "high"
+      }
+    },
+    {
+      "id": "model-g",
+      "name": "Model G",
+      "model": "example/model-g",
+      "interface": "api"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "preference",
+      "maps_to": "canon/overall.preference"
+    }
+  ],
+  "judging": {
+    "mode": "blind-pairwise",
+    "repeat_pairs": 0.1,
+    "pairs_per_session": 30
+  },
+  "tests": [
+    {
+      "id": "paddle-duel",
+      "title": "Paddle duel you can play",
+      "category": "browser-game",
+      "prompt": "Write a two-paddle tennis game in a single HTML file, you against the computer, first to 5 points. Publish it at a URL people can open.",
+      "prompt_sha256": "b6553881220aa1e77a38cdc124e3c5eb67c98735aa262188da36f810678b829f",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "asteroid-dodge",
+      "title": "Asteroid dodge you can play",
+      "category": "browser-game",
+      "prompt": "Write a game in a single HTML file: a ship at the bottom moves left and right to dodge falling asteroids that get faster. Publish it at a URL people can open.",
+      "prompt_sha256": "df3998be889b1c3bfea1fdef7961101c22f21653cd64d74f19b4dee2f532fa3d",
+      "attempts": 1,
+      "selection": "first"
+    },
+    {
+      "id": "memory-match",
+      "title": "Memory match you can play",
+      "category": "browser-game",
+      "prompt": "Write a memory card game in a single HTML file: 16 cards, find the 8 pairs, count the moves. Publish it at a URL people can open.",
+      "prompt_sha256": "3412d1355554fde9927143b128de8ff1f5ec2d96a891905b6c21e0208d2eb366",
+      "attempts": 1,
+      "selection": "first"
+    }
+  ],
+  "runs": [
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "asteroid-dodge",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "df3998be889b1c3bfea1fdef7961101c22f21653cd64d74f19b4dee2f532fa3d",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/asteroid-dodge-model-a.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "f2d7bc249556e6a1c245e1ad19903a54f75611acaa06f8938e539be6f589d9a7",
+            "url": "runs/asteroid-dodge/model-a/1/preview.png"
+          },
+          "title": "Play Model A's asteroid dodge",
+          "alt": "Screenshot of asteroid dodge by Model A (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 89,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "asteroid-dodge",
+      "contender": "model-b",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "df3998be889b1c3bfea1fdef7961101c22f21653cd64d74f19b4dee2f532fa3d",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/asteroid-dodge-model-b.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "88937c891544e6e29e526027b90af70d3ed6ba25abec17eca9d5ab2958b9cf26",
+            "url": "runs/asteroid-dodge/model-b/1/preview.png"
+          },
+          "title": "Play Model B's asteroid dodge",
+          "alt": "Screenshot of asteroid dodge by Model B (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 55,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "asteroid-dodge",
+      "contender": "model-g",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "df3998be889b1c3bfea1fdef7961101c22f21653cd64d74f19b4dee2f532fa3d",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/asteroid-dodge-model-g.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "9db34f31e24a3132c47ca02d3017e79c2bcd31db497890767f6f1ef70c41a760",
+            "url": "runs/asteroid-dodge/model-g/1/preview.png"
+          },
+          "title": "Play Model G's asteroid dodge",
+          "alt": "Screenshot of asteroid dodge by Model G (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 22,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "memory-match",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "3412d1355554fde9927143b128de8ff1f5ec2d96a891905b6c21e0208d2eb366",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/memory-match-model-a.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "1740b0a3d7e813026c787017416d6fcc80077ed17594309e0bfc0a8268d8e0c4",
+            "url": "runs/memory-match/model-a/1/preview.png"
+          },
+          "title": "Play Model A's memory match",
+          "alt": "Screenshot of memory match by Model A (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 43,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "memory-match",
+      "contender": "model-b",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "3412d1355554fde9927143b128de8ff1f5ec2d96a891905b6c21e0208d2eb366",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/memory-match-model-b.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "d2044f513dae03d4d62d3b7c336bf20ec7db0135f56a0a67b5da24bff1f8e804",
+            "url": "runs/memory-match/model-b/1/preview.png"
+          },
+          "title": "Play Model B's memory match",
+          "alt": "Screenshot of memory match by Model B (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 77,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "memory-match",
+      "contender": "model-g",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "3412d1355554fde9927143b128de8ff1f5ec2d96a891905b6c21e0208d2eb366",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/memory-match-model-g.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "e0891b4eea97beb98f15d875fefea81620984032381251fb6a3d755455f52900",
+            "url": "runs/memory-match/model-g/1/preview.png"
+          },
+          "title": "Play Model G's memory match",
+          "alt": "Screenshot of memory match by Model G (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 109,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "paddle-duel",
+      "contender": "model-a",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b6553881220aa1e77a38cdc124e3c5eb67c98735aa262188da36f810678b829f",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/paddle-duel-model-a.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "1fa6c141202027107c4912b9b52474849284317760f6ba559160be31811b748c",
+            "url": "runs/paddle-duel/model-a/1/preview.png"
+          },
+          "title": "Play Model A's paddle duel",
+          "alt": "Screenshot of paddle duel by Model A (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 73,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "paddle-duel",
+      "contender": "model-b",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b6553881220aa1e77a38cdc124e3c5eb67c98735aa262188da36f810678b829f",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/paddle-duel-model-b.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "1c9c99adc8eb56da1d39bf7bc88ba55018c78ce464ec2cb90f7e55d943d6d684",
+            "url": "runs/paddle-duel/model-b/1/preview.png"
+          },
+          "title": "Play Model B's paddle duel",
+          "alt": "Screenshot of paddle duel by Model B (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 66,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+      "test": "paddle-duel",
+      "contender": "model-g",
+      "attempt": 1,
+      "status": "ok",
+      "started_at": "2026-12-05T18:00:00Z",
+      "prompt_sha256": "b6553881220aa1e77a38cdc124e3c5eb67c98735aa262188da36f810678b829f",
+      "artifacts": [
+        {
+          "type": "link",
+          "url": "https://airankingaggregator.com/examples/retro-arcade/play/paddle-duel-model-g.html",
+          "platform": "other",
+          "preview": {
+            "path": "preview.png",
+            "sha256": "b38a7927cbfef4ad61d46b3d9228b0691995c844be954b91692c3993b2a6fcb0",
+            "url": "runs/paddle-duel/model-g/1/preview.png"
+          },
+          "title": "Play Model G's paddle duel",
+          "alt": "Screenshot of paddle duel by Model G (example).",
+          "playable": true
+        }
+      ],
+      "latency_s": 103,
+      "evidence": {
+        "level": "N0"
+      },
+      "recorded_by": "template:retro-arcade"
+    }
+  ],
+  "judgments": [
+    {
+      "type": "pair",
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "b",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:11Z"
+    },
+    {
+      "type": "pair",
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "b",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:22Z"
+    },
+    {
+      "type": "pair",
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:33Z"
+    },
+    {
+      "type": "pair",
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-g#1",
+      "winner": "tie",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:44Z"
+    },
+    {
+      "type": "pair",
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:00:55Z"
+    },
+    {
+      "type": "pair",
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:06Z"
+    },
+    {
+      "type": "pair",
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "tie",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:17Z"
+    },
+    {
+      "type": "pair",
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "tie",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:28Z"
+    },
+    {
+      "type": "pair",
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-g#1",
+      "winner": "tie",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:39Z"
+    },
+    {
+      "type": "pair",
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:01:50Z"
+    },
+    {
+      "type": "pair",
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:01Z"
+    },
+    {
+      "type": "pair",
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:12Z"
+    },
+    {
+      "type": "pair",
+      "test": "memory-match",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "a",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:23Z"
+    },
+    {
+      "type": "pair",
+      "test": "memory-match",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-b#1",
+      "winner": "a",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:34Z"
+    },
+    {
+      "type": "pair",
+      "test": "memory-match",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:45Z"
+    },
+    {
+      "type": "pair",
+      "test": "memory-match",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-a#1",
+      "b": "model-g#1",
+      "winner": "a",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:02:56Z"
+    },
+    {
+      "type": "pair",
+      "test": "memory-match",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "b",
+      "blind": false,
+      "left": "a",
+      "session": "example-1",
+      "at": "2026-12-05T20:03:07Z"
+    },
+    {
+      "type": "pair",
+      "test": "memory-match",
+      "criterion": "preference",
+      "judge": "sample:template",
+      "a": "model-b#1",
+      "b": "model-g#1",
+      "winner": "tie",
+      "blind": false,
+      "left": "b",
+      "session": "example-1",
+      "at": "2026-12-05T20:03:18Z"
+    }
+  ],
+  "results": [
+    {
+      "test": "paddle-duel",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-g",
+          "attempt": 1,
+          "status": "ok",
+          "score": 81.5,
+          "lo": 42.1,
+          "hi": 94,
+          "win_rate": 87.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-b",
+          "attempt": 1,
+          "status": "ok",
+          "score": 50,
+          "lo": 13.9,
+          "hi": 86.5,
+          "win_rate": 50,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 18.5,
+          "lo": 6,
+          "hi": 56,
+          "win_rate": 12.5,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "asteroid-dodge",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-b",
+          "attempt": 1,
+          "status": "ok",
+          "score": 71.3,
+          "lo": 37.7,
+          "hi": 91.9,
+          "win_rate": 75,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 39.4,
+          "lo": 15.4,
+          "hi": 66.7,
+          "win_rate": 37.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-g",
+          "attempt": 1,
+          "status": "ok",
+          "score": 39.4,
+          "lo": 11.1,
+          "hi": 80.5,
+          "win_rate": 37.5,
+          "comparisons": 4
+        }
+      ]
+    },
+    {
+      "test": "memory-match",
+      "criterion": "preference",
+      "method": "bradley-terry, ties as half, weak prior, 95% percentile bootstrap (400 samples, seed 1); failures lose to every valid attempt",
+      "method_version": "my-ai-leaderboard@0.1.0",
+      "unit": "expected win rate (%) against the other contenders of this test, within this ranking only",
+      "judgments_used": 6,
+      "derived_failure_comparisons": 0,
+      "leaderboard": [
+        {
+          "rank": 1,
+          "contender": "model-a",
+          "attempt": 1,
+          "status": "ok",
+          "score": 91.4,
+          "lo": 80.1,
+          "hi": 93.8,
+          "win_rate": 100,
+          "comparisons": 4
+        },
+        {
+          "rank": 2,
+          "contender": "model-g",
+          "attempt": 1,
+          "status": "ok",
+          "score": 39.7,
+          "lo": 23.7,
+          "hi": 56.8,
+          "win_rate": 37.5,
+          "comparisons": 4
+        },
+        {
+          "rank": 3,
+          "contender": "model-b",
+          "attempt": 1,
+          "status": "ok",
+          "score": 18.8,
+          "lo": 7.1,
+          "hi": 33.6,
+          "win_rate": 12.5,
+          "comparisons": 4
+        }
+      ]
+    }
+  ]
+}

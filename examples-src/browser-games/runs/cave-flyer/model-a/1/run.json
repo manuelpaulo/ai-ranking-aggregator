@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "cave-flyer",
+  "contender": "model-a",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "c1300f5a59936136118a88da7a865ab2f262fa1b3470c49d5de8d5443ffce8f2",
+  "artifacts": [
+    {
+      "type": "link",
+      "url": "https://airankingaggregator.com/examples/browser-games/play/cave-flyer-model-a.html",
+      "platform": "other",
+      "playable": true,
+      "preview": {
+        "path": "preview.png",
+        "sha256": "01633ee562d1916b05c22ad57016f05648dd7d97a9890e406439961a274999b1"
+      },
+      "title": "Play Model A's cave flyer",
+      "alt": "Screenshot of cave flyer by Model A (example)."
+    }
+  ],
+  "latency_s": 51,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:browser-games"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "asteroid-dodge",
+  "contender": "model-g",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "df3998be889b1c3bfea1fdef7961101c22f21653cd64d74f19b4dee2f532fa3d",
+  "artifacts": [
+    {
+      "type": "link",
+      "url": "https://airankingaggregator.com/examples/retro-arcade/play/asteroid-dodge-model-g.html",
+      "platform": "other",
+      "playable": true,
+      "preview": {
+        "path": "preview.png",
+        "sha256": "9db34f31e24a3132c47ca02d3017e79c2bcd31db497890767f6f1ef70c41a760"
+      },
+      "title": "Play Model G's asteroid dodge",
+      "alt": "Screenshot of asteroid dodge by Model G (example)."
+    }
+  ],
+  "latency_s": 22,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:retro-arcade"
+}

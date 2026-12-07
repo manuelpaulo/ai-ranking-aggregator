@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "thunderstorm",
+  "contender": "model-1",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "fe41f8cb208cbd99dc9c5a28de6e2f41cc73474374bb111f0732bacb4850d188",
+  "artifacts": [
+    {
+      "type": "video",
+      "path": "recording.mp4",
+      "sha256": "58f89f65d6a1c78ca9be63117a149971134d4c60aab21f765fedbbd8cf5213c2",
+      "poster": "poster.jpg",
+      "alt": "A short made-up video: thunderstorm over a farm, by Model 1 (example)."
+    }
+  ],
+  "latency_s": 105,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:weather-scenes"
+}

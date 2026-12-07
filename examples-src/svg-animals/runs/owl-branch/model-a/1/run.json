@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "owl-branch",
+  "contender": "model-a",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "80d4edd991bdebffff5b0085c952dfced39148a49b115add6639533d61d356f8",
+  "artifacts": [
+    {
+      "type": "svg",
+      "path": "result.svg",
+      "sha256": "5ea13ece5c1c705e718772eb80cdfa3b6bbfa7b98303aac4a918e911c4790afe",
+      "alt": "Owl on a branch at night, drawn as SVG by Model A (example picture)."
+    }
+  ],
+  "latency_s": 85,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:svg-animals"
+}

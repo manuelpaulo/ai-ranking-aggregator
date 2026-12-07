@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manuelpaulo/my-ai-leaderboard/main/packages/spec/schemas/run.schema.json",
+  "test": "breakout",
+  "contender": "model-h",
+  "attempt": 1,
+  "status": "ok",
+  "started_at": "2026-12-05T18:00:00Z",
+  "prompt_sha256": "94d69097487f78442af538657752df8f6025cb0d92c23e814bd61c31d1fc9a01",
+  "artifacts": [
+    {
+      "type": "link",
+      "url": "https://airankingaggregator.com/examples/browser-games/play/breakout-model-h.html",
+      "platform": "other",
+      "playable": true,
+      "preview": {
+        "path": "preview.png",
+        "sha256": "52123116b6cc0797beb767cdec32da41377f1c7cdb903ec1006237aa7af0239e"
+      },
+      "title": "Play Model H's brick breaker",
+      "alt": "Screenshot of brick breaker by Model H (example)."
+    }
+  ],
+  "latency_s": 29,
+  "evidence": {
+    "level": "N0"
+  },
+  "recorded_by": "template:browser-games"
+}
