@@ -54,6 +54,10 @@ Not yet: Plackett-Luce for orderings, judge severity, registry anchors, family a
 - `/r/<ranking>/` a ranking: author, evidence level, why it is or is not in the scale, its own results.
 - `/data/aggregate.json`, `/data/rankings.json`.
 
+## Feed, sitemap and share cards
+
+`feed.xml` (Atom) lists the rankings newest first; the date a ranking was first seen is kept in `cache/first-seen.json` (or `AGG_STATE_DIR`). `sitemap.xml` lists every page. Ranking pages share with the ranking's own `og.png`; other pages with `assets/og.png`. The build's `.htaccess` sends http and www to https://airankingaggregator.com.
+
 ## MCP server
 
 `https://airankingaggregator.com/mcp` lets AI assistants read the scales: read-only, no sign-in, no state (`src/api/mcp.php`, Streamable HTTP with plain JSON replies; the build's `.htaccess` routes `/mcp` to it). Tools: `list_scales`, `get_scale`, `find_model`, `list_rankings`, over the same `data/aggregate.json` the site publishes. Opened in a browser, it shows how to connect.

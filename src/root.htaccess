@@ -1,5 +1,17 @@
-# Written by the aggregator build. /mcp (no trailing slash) is the MCP address:
-# answer it from api/mcp.php instead of redirecting to /mcp/, since a redirect
-# turns some clients' POST into a GET.
+# Written by the aggregator build.
 RewriteEngine On
+
+# One address per page: https, no www, no index.html.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://airankingaggregator.com/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+# /mcp (no trailing slash) is the MCP address: answer it from api/mcp.php
+# instead of redirecting to /mcp/, since a redirect turns some clients' POST into a GET.
 RewriteRule ^mcp/?$ api/mcp.php [L]
+
+<Files "feed.xml">
+  ForceType application/atom+xml
+</Files>

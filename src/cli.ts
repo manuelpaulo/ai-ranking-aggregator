@@ -14,6 +14,7 @@ import { readRegistry, fetchAll, entrySlug, type RegistryEntry } from './fetch.t
 import { aggregate, type AggOptions, type Aggregate, type Tile } from './aggregate.ts';
 import { renderHome, renderTest, renderSource, renderCreator, creators, ASSET, FAVICON_SVG, ogHtml, type VoteLists } from './render.ts';
 import type { Source } from './types.ts';
+import { firstSeen, renderFeed, renderSitemap } from './feed.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -65,7 +66,7 @@ function localize(a: Aggregate, out: string): void {
 
 /** Everything the build writes, relative to --out. */
 // votes/ (lists written by the API) and the private folder are never touched by a build.
-export const MANAGED = ['index.html', 'assets', 'data', 't', 'r', '_local', 'examples', 'api', 'c', 'mcp', '.htaccess'];
+export const MANAGED = ['index.html', 'assets', 'data', 't', 'r', '_local', 'examples', 'api', 'c', 'mcp', '.htaccess', 'feed.xml', 'sitemap.xml'];
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
 
 function build(opts: AggOptions): Aggregate {
@@ -131,6 +132,14 @@ function build(opts: AggOptions): Aggregate {
   writeFileSync(join(stage, 'data/aggregate.json'), JSON.stringify(publicA, null, 2) + '\n');
   writeFileSync(join(stage, 'data/rankings.json'), JSON.stringify(a.sources.map((s) => ({ slug: s.slug, url: s.url, title: s.title, sha256: s.sha256, fetched_at: s.fetched_at, example_data: s.example, in_scale: s.inScale, owners: s.owners })), null, 2) + '\n');
   renderOgImage(a, stage);
+  // Feed of new rankings and sitemap. First-seen dates are kept between builds (cache/, or AGG_STATE_DIR).
+  const stateDir = process.env.AGG_STATE_DIR ?? join(ROOT, 'cache');
+  const seenFile = join(stateDir, 'first-seen.json');
+  const seen = firstSeen(a, existsSync(seenFile) ? JSON.parse(readFileSync(seenFile, 'utf8')) : {}, new Date().toISOString());
+  mkdirSync(stateDir, { recursive: true });
+  writeFileSync(seenFile, JSON.stringify(seen, null, 2) + '\n');
+  writeFileSync(join(stage, 'feed.xml'), renderFeed(a, seen));
+  writeFileSync(join(stage, 'sitemap.xml'), renderSitemap(a, hosted.map((x) => x.entry.serve_at!)));
   // Swap: only the paths this build manages; other files in --out are left alone.
   for (const managed of MANAGED) {
     const from = join(stage, managed);

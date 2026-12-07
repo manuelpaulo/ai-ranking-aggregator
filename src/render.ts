@@ -21,6 +21,9 @@ export const ASSET = { v: '' };
 const ver = () => (ASSET.v ? `?v=${ASSET.v}` : '');
 const framework = (text = 'my-ai-leaderboard') => (SITE.frameworkPublic ? `<a href="${SITE.framework}">${text}</a>` : text);
 
+/** An absolute URL on this site for a path like /examples/x/og.png; full URLs unchanged. */
+export const absUrl = (u: string) => (/^https?:\/\//.test(u) ? u : SITE.url + u.replace(/^\//, ''));
+
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n: number, w: string, ws = `${w}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? w : ws}`;
 const date = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '—');
@@ -38,6 +41,11 @@ interface Frame {
   description: string;
   path: string;
   sample: boolean;
+  /** Absolute URL of the share picture (default: the site's own). */
+  image?: string;
+  imageAlt?: string;
+  /** JSON-LD for search engines. */
+  ld?: object;
   /** Content of the dark band under the navigation. */
   band: string;
 }
@@ -58,13 +66,16 @@ function page(f: Frame, body: string): string {
 <meta property="og:title" content="${esc(f.title)}">
 <meta property="og:description" content="${esc(f.description)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${SITE.url}assets/og.png">
+<meta property="og:site_name" content="${SITE.name}">
+<meta property="og:image" content="${esc(f.image ?? SITE.url + 'assets/og.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${SITE.name}: personal AI model rankings on one scale">
+<meta property="og:image:alt" content="${esc(f.imageAlt ?? SITE.name + ': personal AI model rankings on one scale')}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(f.image ?? SITE.url + 'assets/og.png')}">
 <meta property="og:url" content="${esc(SITE.url + f.path)}">
 <link rel="canonical" href="${esc(SITE.url + f.path)}">
+<link rel="alternate" type="application/atom+xml" title="New rankings · ${SITE.name}" href="${SITE.url}feed.xml">${f.ld ? `\n<script type="application/ld+json">${JSON.stringify(f.ld).replace(/</g, '\\u003c')}</script>` : ''}
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${f.root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${f.root}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,7 +101,7 @@ ${body}
 <footer class="foot">
 <div class="in">
 <span>${SITE.name} reads the open ${framework('ranking/0.1')} format. No ranking depends on this site.</span>
-<span>Each ranking’s data keeps its author’s license · aggregate data CC-BY-4.0</span>
+<span>Each ranking’s data keeps its author’s license · aggregate data CC-BY-4.0 · <a href="${SITE.url}feed.xml">RSS: new rankings</a> · <a href="${SITE.url}mcp">MCP</a></span>
 </div>
 </footer>
 </body>
@@ -403,7 +414,7 @@ ${creators(a).map((c) => creatorBlock(c, root)).join('\n') || '<p class="meta">N
 </section>
 ${joinHtml(root)}
 ${methodHtml(a)}`;
-  return page({ root, title: `${SITE.name} · Vibe Testing Community`, description: 'An open index of personal AI model rankings: vote for the best, play the games, and compare models on one scale per test, with intervals.', path: '', sample: a.example_data, band }, body);
+  return page({ root, title: `${SITE.name} · Vibe Testing Community`, description: 'An open index of personal AI model rankings: vote for the best, play the games, and compare models on one scale per test, with intervals.', path: '', sample: a.example_data, band, ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: 'Vibe Testing Community', url: SITE.url, description: 'An open index of personal AI model rankings, compared on one scale per test.' } }, body);
 }
 
 function creatorStats(c: Creator): string {
@@ -524,7 +535,7 @@ ${s.problems.length ? `<ul class="problems">${s.problems.map((p) => `<li>${esc(p
 <div class="sect-head"><h2 id="rt-h">Its tests</h2><p>Results as published by the author, in the author’s order and on the ranking’s own scale.</p></div>
 ${tests}
 </section>`;
-  return page({ root, title: `${s.title} · ${SITE.name}`, description: `${s.title}, a personal AI model ranking by ${s.author.label}.`, path: `r/${s.slug}/`, sample: a.example_data || s.example, band }, body);
+  return page({ root, title: `${s.title} · ${SITE.name}`, description: `${s.title}, a personal AI model ranking by ${s.author.label}.`, path: `r/${s.slug}/`, sample: a.example_data || s.example, band, ...(s.og ? { image: absUrl(s.og), imageAlt: `${s.title}, by ${s.author.label}` } : {}) }, body);
 }
 
 /** The link-preview picture (1200×630), rendered by Chrome from this page in the build folder. */
