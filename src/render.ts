@@ -295,7 +295,7 @@ function methodHtml(a: Aggregate): string {
 <div class="how-block">
 <h3>7 · Votes on rankings</h3>
 <p>Visitors vote on the <strong>rankings</strong> themselves (▲/▼, one vote per GitHub account), not on the models: votes never change the scales.</p>
-<p class="why">The point is to bring the best rankings to the top, to reward the work their creators put into them, and to help everyone find the rankings worth reading before choosing a model.</p>
+<p class="why">The point is to bring the best rankings to the top, to reward the work their creators put into them, and to help everyone find the rankings worth exploring before choosing a model.</p>
 <p><strong>Trending</strong> weighs the votes of the last few days, the newest the most; <strong>Top</strong> is the share of up votes over all time, counted only once a ranking has enough votes to be sure. You see a ranking’s totals after you vote on it.</p>
 </div>
 </div>
