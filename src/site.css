@@ -299,4 +299,5 @@ main{display:flex;flex-direction:column;gap:56px;padding:36px 0 64px}
 .how-block h3{font-size:19px;margin-bottom:10px}
 .how-block p{margin:0 0 10px;color:var(--body)}
 .how-block p:last-child{margin-bottom:0}
+.how-block p.why{margin:14px 0;padding:12px 16px;border-left:4px solid var(--lime);background:var(--paper);font-family:var(--display);font-weight:500;font-size:18px;line-height:1.4;color:var(--ink)}
 @media (max-width:820px){.how{grid-template-columns:1fr}}
