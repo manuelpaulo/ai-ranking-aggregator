@@ -54,6 +54,14 @@ Not yet: Plackett-Luce for orderings, judge severity, registry anchors, family a
 - `/r/<ranking>/` a ranking: author, evidence level, why it is or is not in the scale, its own results.
 - `/data/aggregate.json`, `/data/rankings.json`.
 
+## MCP server
+
+`https://airankingaggregator.com/mcp` lets AI assistants read the scales: read-only, no sign-in, no state (`src/api/mcp.php`, Streamable HTTP with plain JSON replies; the build's `.htaccess` routes `/mcp` to it). Tools: `list_scales`, `get_scale`, `find_model`, `list_rankings`, over the same `data/aggregate.json` the site publishes. Opened in a browser, it shows how to connect.
+
+```sh
+claude mcp add --transport http airankingaggregator https://airankingaggregator.com/mcp
+```
+
 ## Development
 
 ```sh

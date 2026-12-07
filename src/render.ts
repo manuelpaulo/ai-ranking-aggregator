@@ -294,12 +294,12 @@ function methodHtml(a: Aggregate): string {
 </div>
 <div class="how-block">
 <h3>7 · Votes on rankings</h3>
-<p>Visitors vote on the <strong>rankings</strong> (▲/▼, one vote per GitHub account), never on the models: votes never touch the scales. <strong>Trending</strong> weighs the votes of the last few days, newest most; <strong>Top</strong> is the share of up votes over all time, counted only once there are enough votes to be sure. You see a ranking’s totals after you vote on it.</p>
+<p>Visitors vote on the <strong>rankings</strong> themselves (▲/▼, one vote per GitHub account), not on the models: votes never change the scales. The point is to bring the best rankings to the top, to reward the work their creators put into them, and to help everyone find the rankings worth reading before choosing a model. <strong>Trending</strong> weighs the votes of the last few days, the newest the most; <strong>Top</strong> is the share of up votes over all time, counted only once a ranking has enough votes to be sure. You see a ranking’s totals after you vote on it.</p>
 </div>
 </div>
 <div id="data" class="data">
 <h3>Data</h3>
-<p><a href="data/aggregate.json">aggregate.json</a>: every scale, with intervals and counts. <a href="data/rankings.json">rankings.json</a>: the rankings read, with the SHA-256 of each version. Generated ${date(a.generated_at)}.</p>
+<p><a href="data/aggregate.json">aggregate.json</a>: every scale, with intervals and counts. <a href="data/rankings.json">rankings.json</a>: the rankings read, with the SHA-256 of each version. For AI assistants: the <a href="/mcp">MCP server</a> at <code>https://airankingaggregator.com/mcp</code> (read-only, no sign-in). Generated ${date(a.generated_at)}.</p>
 </div>
 </section>`;
 }

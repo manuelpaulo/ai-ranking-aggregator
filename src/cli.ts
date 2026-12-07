@@ -65,7 +65,7 @@ function localize(a: Aggregate, out: string): void {
 
 /** Everything the build writes, relative to --out. */
 // votes/ (lists written by the API) and the private folder are never touched by a build.
-export const MANAGED = ['index.html', 'assets', 'data', 't', 'r', '_local', 'examples', 'api', 'c'];
+export const MANAGED = ['index.html', 'assets', 'data', 't', 'r', '_local', 'examples', 'api', 'c', 'mcp', '.htaccess'];
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
 
 function build(opts: AggOptions): Aggregate {
@@ -104,6 +104,7 @@ function build(opts: AggOptions): Aggregate {
   // The voting API (PHP). Its settings and database live outside the web root.
   mkdirSync(join(stage, 'api'), { recursive: true });
   for (const f of readdirSync(join(ROOT, 'src/api'))) if (f.endsWith('.php')) cpSync(join(ROOT, 'src/api', f), join(stage, 'api', f));
+  cpSync(join(ROOT, 'src/root.htaccess'), join(stage, '.htaccess'));
   cpSync(join(ROOT, 'assets/fonts'), join(stage, 'assets/fonts'), { recursive: true });
   ASSET.v = (hash(readFileSync(join(ROOT, 'src/site.css'), 'utf8') + readFileSync(join(ROOT, 'src/votes.js'), 'utf8')) >>> 0).toString(36);
   let lists = readLists(out);

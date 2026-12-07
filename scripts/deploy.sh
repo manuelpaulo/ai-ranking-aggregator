@@ -19,7 +19,7 @@ cd "$here"
 echo "$(date -Is) start"
 "$node" src/cli.ts all --include-examples --out "$webroot"
 # The web server reads through an ACL.
-for p in index.html assets data t r _local examples api c; do
+for p in index.html assets data t r _local examples api c mcp .htaccess; do
   [ -e "$webroot/$p" ] && setfacl -R -m u:www-data:rX "$webroot/$p"
 done
 echo "$(date -Is) done"

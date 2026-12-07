@@ -1,0 +1,5 @@
+# Written by the aggregator build. /mcp (no trailing slash) is the MCP address:
+# answer it from api/mcp.php instead of redirecting to /mcp/, since a redirect
+# turns some clients' POST into a GET.
+RewriteEngine On
+RewriteRule ^mcp/?$ api/mcp.php [L]
