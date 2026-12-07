@@ -1,5 +1,6 @@
 # Written by the aggregator build.
 RewriteEngine On
+ErrorDocument 404 /404.html
 
 # One address per page: https, no www, no index.html.
 RewriteCond %{HTTPS} !=on [OR]

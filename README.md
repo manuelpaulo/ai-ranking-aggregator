@@ -54,6 +54,15 @@ Not yet: Plackett-Luce for orderings, judge severity, registry anchors, family a
 - `/r/<ranking>/` a ranking: author, evidence level, why it is or is not in the scale, its own results.
 - `/data/aggregate.json`, `/data/rankings.json`.
 
+## Submissions, reports and moderation
+
+- **Submit** (`/submit/`, `src/api/submit.php`): sign in with GitHub, paste the site's address. The server reads its `ranking.json` (https only, no redirects, public addresses only, 8 MB, 15 s), refuses template example data, and lists it if the person owns it: the site is on `<login>.github.io`, or `author.github` is their login. Listed rankings go to `/community/listed.json`, which the build adds to the registry; `deploy.sh --if-requested` (cron, every 5 minutes) rebuilds when `/community/rebuild` is newer than the last build.
+- **Report** (`/report/`, `src/api/report.php`): anyone, no account; a trap field and 5 reports an hour per network origin.
+- **Moderation** (`/api/admin.php`): for the logins in `admins` in `private/oauth.json` (default: the owner). Hiding a ranking writes `/community/moderation.json` (slugs only); the build drops it and it cannot be submitted again.
+- **Rules** (`/rules/`) and **Privacy** (`/privacy/`), with "delete my data" (`src/api/forget.php`).
+- Optional e-mail to moderators on each report and submission: `"notify_email"` in `private/oauth.json`.
+- The database is copied once a day to `private/backups/` (last 14 kept); network-origin hashes are cleared after 90 days, reports deleted after a year.
+
 ## Feed, sitemap and share cards
 
 `feed.xml` (Atom) lists the rankings newest first; the date a ranking was first seen is kept in `cache/first-seen.json` (or `AGG_STATE_DIR`). `sitemap.xml` lists every page. Ranking pages share with the ranking's own `og.png`; other pages with `assets/og.png`. The build's `.htaccess` sends http and www to https://airankingaggregator.com.

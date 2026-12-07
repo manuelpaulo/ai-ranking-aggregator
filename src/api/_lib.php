@@ -54,7 +54,27 @@ function db(): PDO {
   $db->exec('CREATE TABLE IF NOT EXISTS votes (user_id INTEGER NOT NULL, ranking TEXT NOT NULL, value INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (user_id, ranking))');
   $db->exec('CREATE TABLE IF NOT EXISTS events (user_id INTEGER NOT NULL, ranking TEXT NOT NULL, value INTEGER NOT NULL, at INTEGER NOT NULL, origin TEXT NOT NULL)');
   $db->exec('CREATE INDEX IF NOT EXISTS events_at ON events (at)');
+  $db->exec('CREATE TABLE IF NOT EXISTS submissions (slug TEXT PRIMARY KEY, url TEXT NOT NULL, user_id INTEGER NOT NULL, login TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL)');
+  $db->exec('CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY, ranking TEXT NOT NULL, reason TEXT NOT NULL, details TEXT NOT NULL, contact TEXT NOT NULL, user_id INTEGER, origin TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT \'open\')');
+  $db->exec('CREATE TABLE IF NOT EXISTS moderation (slug TEXT PRIMARY KEY, hidden INTEGER NOT NULL, note TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL)');
+  backup_daily($db);
   return $db;
+}
+
+/** One copy of the database a day in private/backups, the last 14 kept; network origins older than 90 days are forgotten. */
+function backup_daily(PDO $db): void {
+  $dir = priv_dir() . '/backups';
+  $file = "$dir/votes-" . gmdate('Y-m-d') . '.sqlite';
+  if (is_file($file)) return;
+  if (!is_dir($dir)) @mkdir($dir, 0700);
+  try {
+    $db->exec("UPDATE events SET origin = '' WHERE at < " . (time() - 90 * 86400));
+    $db->exec('DELETE FROM reports WHERE at < ' . (time() - 365 * 86400));
+    $db->exec('VACUUM INTO ' . $db->quote($file));
+    $old = glob("$dir/votes-*.sqlite") ?: [];
+    sort($old);
+    foreach (array_slice($old, 0, max(0, count($old) - 14)) as $f) @unlink($f);
+  } catch (Throwable $e) { error_log('backup failed: ' . $e->getMessage()); }
 }
 
 function json_out(int $status, array $body): never {
@@ -138,4 +158,113 @@ function write_lists(): array {
 /** A local path to return to after signing in: only this site, never another host. */
 function safe_return(?string $p): string {
   return is_string($p) && preg_match('#^/(?!/)[A-Za-z0-9/_\-.\#]*$#', $p) ? $p : '/';
+}
+
+// ---- Community: submitted rankings, reports, moderation ----------------------
+// Public files written here, read by the hourly build and by the pages:
+//   /community/listed.json      rankings people submitted (url, slug, who, when)
+//   /community/moderation.json  slugs hidden by a moderator (no reasons, no names)
+//   /community/rebuild          touched when the build should run soon (deploy.sh looks every 5 minutes)
+
+const MAX_SUBMISSIONS_PER_DAY = 10;
+const MAX_REPORTS_PER_HOUR = 5;   // per network origin (salted hash)
+const MAX_RANKING_BYTES = 8_000_000;
+
+function community_dir(): string {
+  $d = web_root() . '/community';
+  if (!is_dir($d)) mkdir($d, 0755);
+  return $d;
+}
+function write_public(string $name, array $body): void {
+  $d = community_dir();
+  $tmp = "$d/.$name." . getmypid();
+  file_put_contents($tmp, json_encode($body, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n");
+  chmod($tmp, 0644);
+  rename($tmp, "$d/$name");
+}
+function request_rebuild(): void { touch(community_dir() . '/rebuild'); @chmod(community_dir() . '/rebuild', 0644); }
+
+/** Same as slugOf in src/fetch.ts: "https://someone.github.io/pelican/" → "someone-github-io-pelican". */
+function slug_of(string $base): string {
+  $p = parse_url($base);
+  $raw = strtolower(($p['host'] ?? '') . (isset($p['port']) ? ':' . $p['port'] : '') . ($p['path'] ?? '/'));
+  return substr(trim(preg_replace('/[^a-z0-9]+/', '-', $raw), '-'), 0, 80);
+}
+
+/** The site's base URL (https, trailing slash), or null. Accepts the page address or its ranking.json. */
+function normalize_site(string $url): ?string {
+  $url = trim($url);
+  if (!preg_match('#^https://#i', $url)) return null;
+  $p = parse_url($url);
+  if (!$p || empty($p['host']) || isset($p['user']) || isset($p['pass']) || (isset($p['port']) && $p['port'] !== 443)) return null;
+  $host = strtolower($p['host']);
+  if (filter_var($host, FILTER_VALIDATE_IP) || !str_contains($host, '.')) return null;
+  $path = preg_replace('#(ranking\.json|index\.html)$#', '', $p['path'] ?? '/');
+  $path = rtrim($path, '/') . '/';
+  return "https://$host$path";
+}
+
+/** Public IPv4/IPv6 addresses of a host; empty if any of them is private or reserved (no requests into our own network). */
+function public_ips(string $host): array {
+  $ips = [];
+  foreach (dns_get_record($host, DNS_A | DNS_AAAA) ?: [] as $r) $ips[] = $r['ip'] ?? $r['ipv6'] ?? null;
+  $ips = array_values(array_filter($ips));
+  foreach ($ips as $ip) if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return [];
+  return $ips;
+}
+
+/** Downloads <base>ranking.json: https only, no redirects, pinned to a checked public address, size and time limits. */
+function fetch_ranking(string $base): array {
+  $host = parse_url($base, PHP_URL_HOST);
+  $ips = public_ips($host);
+  if (!$ips) return ['error' => 'That address does not lead to a public website.'];
+  $buf = '';
+  $ip = $ips[0];
+  $ch = curl_init($base . 'ranking.json');
+  curl_setopt_array($ch, [
+    CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 15, CURLOPT_CONNECTTIMEOUT => 5,
+    CURLOPT_RESOLVE => ["$host:443:" . (str_contains($ip, ':') ? "[$ip]" : $ip)], CURLOPT_USERAGENT => 'airankingaggregator.com (submission check)',
+    CURLOPT_HTTPHEADER => ['Accept: application/json'],
+    CURLOPT_WRITEFUNCTION => function ($ch, $chunk) use (&$buf) { $buf .= $chunk; return strlen($buf) > MAX_RANKING_BYTES ? 0 : strlen($chunk); },
+  ]);
+  curl_exec($ch);
+  $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+  $err = curl_errno($ch);
+  curl_close($ch);
+  if (strlen($buf) > MAX_RANKING_BYTES) return ['error' => 'ranking.json is too large.'];
+  if ($status >= 300 && $status < 400) return ['error' => 'The address redirects. Give the final address of the site (open it in a browser and copy it from there).'];
+  if ($err || $status !== 200) return ['error' => "No ranking.json at {$base}ranking.json" . ($status ? " (HTTP $status)" : '') . '. Is the site published, and is this its address?'];
+  $j = json_decode($buf, true);
+  if (!is_array($j)) return ['error' => 'ranking.json is not valid JSON.'];
+  return ['ranking' => $j];
+}
+
+/** Rankings people submitted (newest first) and slugs hidden by moderation. */
+function listed(): array {
+  return db()->query("SELECT url, slug, login, at FROM submissions WHERE status = 'listed' ORDER BY at DESC")->fetchAll();
+}
+function hidden_slugs(): array {
+  return array_column(db()->query("SELECT slug FROM moderation WHERE hidden = 1 ORDER BY slug")->fetchAll(), 'slug');
+}
+function write_community(): void {
+  write_public('listed.json', ['updated' => gmdate('c'), 'rankings' => array_map(fn($r) => ['url' => $r['url'], 'slug' => $r['slug'], 'by' => $r['login'], 'added' => gmdate('c', (int) $r['at'])], listed())]);
+  write_public('moderation.json', ['updated' => gmdate('c'), 'hidden' => hidden_slugs()]);
+  request_rebuild();
+}
+
+function origin_hash(): string {
+  $salt = config()['salt'] ?? hash('sha256', (string) filemtime(__FILE__));
+  return substr(hash('sha256', $salt . ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 16);
+}
+
+/** GitHub logins that may moderate: "admins" in oauth.json, or the site owner. */
+function is_admin(?array $u): bool {
+  $admins = array_map('strtolower', config()['admins'] ?? ['manuelpaulo']);
+  return $u !== null && in_array(strtolower($u['login']), $admins, true);
+}
+
+/** Optional e-mail to the moderators ("notify_email" in oauth.json). */
+function notify(string $subject, string $text): void {
+  $to = config()['notify_email'] ?? '';
+  if ($to && filter_var($to, FILTER_VALIDATE_EMAIL)) @mail($to, "[airankingaggregator] $subject", $text, 'From: noreply@airankingaggregator.com');
 }

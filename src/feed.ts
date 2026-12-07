@@ -55,6 +55,7 @@ export function renderSitemap(a: Aggregate, hostedPaths: string[]): string {
   for (const t of a.tests) urls.push(`<url><loc>${SITE.url}t/${esc(t.slug)}/</loc>${day(a.generated_at)}</url>`);
   for (const s of a.sources) urls.push(`<url><loc>${SITE.url}r/${esc(s.slug)}/</loc>${day(s.generated_at)}</url>`);
   for (const c of creators(a)) urls.push(`<url><loc>${SITE.url}c/${esc(c.slug)}/</loc></url>`);
+  for (const p of ['submit/', 'rules/', 'privacy/']) urls.push(`<url><loc>${SITE.url}${p}</loc></url>`);
   for (const p of hostedPaths) urls.push(`<url><loc>${SITE.url}${esc(p.replace(/^\/|\/$/g, ''))}/</loc></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

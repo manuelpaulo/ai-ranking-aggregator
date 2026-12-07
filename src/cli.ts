@@ -15,6 +15,7 @@ import { aggregate, type AggOptions, type Aggregate, type Tile } from './aggrega
 import { renderHome, renderTest, renderSource, renderCreator, creators, ASSET, FAVICON_SVG, ogHtml, type VoteLists } from './render.ts';
 import type { Source } from './types.ts';
 import { firstSeen, renderFeed, renderSitemap } from './feed.ts';
+import { renderSubmit, renderReport, renderRules, renderPrivacy, render404 } from './pages.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -33,9 +34,28 @@ const { values: v, positionals } = parseArgs({
 
 const say = (text: string, data: unknown) => process.stdout.write(v.json ? JSON.stringify(data, null, 2) + '\n' : text + '\n');
 
+/** The registry, plus rankings people submitted on the site (community/listed.json in --out), minus those a moderator hid. */
+function entries(registryFile: string, withExamples: boolean): RegistryEntry[] {
+  const dir = dirname(resolve(registryFile));
+  const read = <T>(name: string, empty: T): T => {
+    const f = join(resolve(v.out!), 'community', name);
+    try { return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as T) : empty; } catch { return empty; }
+  };
+  const listed = read<{ rankings?: Array<{ url: string; added?: string }> }>('listed.json', {}).rankings ?? [];
+  const hidden = new Set(read<{ hidden?: string[] }>('moderation.json', {}).hidden ?? []);
+  const all = [...readRegistry(registryFile, withExamples), ...listed.filter((x) => /^https:\/\//.test(x.url)).map((x) => ({ url: x.url, added: x.added }))];
+  const seen = new Set<string>();
+  return all.filter((e) => {
+    const slug = entrySlug(e, dir);
+    if (hidden.has(slug) || seen.has(slug)) return false;
+    seen.add(slug);
+    return true;
+  });
+}
+
 function loadSources(registryFile: string, cache: string, withExamples: boolean): Array<{ source: Source; entry: RegistryEntry }> {
   const dir = dirname(resolve(registryFile));
-  return readRegistry(registryFile, withExamples)
+  return entries(registryFile, withExamples)
     .map((entry) => ({ entry, file: join(cache, 'sources', `${entrySlug(entry, dir)}.json`) }))
     .filter((x) => existsSync(x.file))
     .map((x) => ({ entry: x.entry, source: JSON.parse(readFileSync(x.file, 'utf8')) as Source }));
@@ -66,7 +86,7 @@ function localize(a: Aggregate, out: string): void {
 
 /** Everything the build writes, relative to --out. */
 // votes/ (lists written by the API) and the private folder are never touched by a build.
-export const MANAGED = ['index.html', 'assets', 'data', 't', 'r', '_local', 'examples', 'api', 'c', 'mcp', '.htaccess', 'feed.xml', 'sitemap.xml'];
+export const MANAGED = ['index.html', 'assets', 'data', 't', 'r', '_local', 'examples', 'api', 'c', 'mcp', '.htaccess', 'feed.xml', 'sitemap.xml', 'submit', 'report', 'rules', 'privacy', '404.html'];
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
 
 function build(opts: AggOptions): Aggregate {
@@ -101,6 +121,7 @@ function build(opts: AggOptions): Aggregate {
   for (const x of hosted) cpSync(resolve(dir, x.entry.url), join(stage, x.entry.serve_at!), { recursive: true });
   cpSync(join(ROOT, 'src/site.css'), join(stage, 'assets/site.css'));
   cpSync(join(ROOT, 'src/votes.js'), join(stage, 'assets/votes.js'));
+  cpSync(join(ROOT, 'src/community.js'), join(stage, 'assets/community.js'));
   writeFileSync(join(stage, 'assets/favicon.svg'), FAVICON_SVG);
   // The voting API (PHP). Its settings and database live outside the web root.
   mkdirSync(join(stage, 'api'), { recursive: true });
@@ -108,7 +129,7 @@ function build(opts: AggOptions): Aggregate {
   cpSync(join(ROOT, 'src/root.htaccess'), join(stage, '.htaccess'));
   cpSync(join(ROOT, 'assets/fonts'), join(stage, 'assets/fonts'), { recursive: true });
   cpSync(join(ROOT, 'assets/icons'), join(stage, 'assets/icons'), { recursive: true });
-  ASSET.v = (hash(readFileSync(join(ROOT, 'src/site.css'), 'utf8') + readFileSync(join(ROOT, 'src/votes.js'), 'utf8')) >>> 0).toString(36);
+  ASSET.v = (hash(readFileSync(join(ROOT, 'src/site.css'), 'utf8') + readFileSync(join(ROOT, 'src/votes.js'), 'utf8') + readFileSync(join(ROOT, 'src/community.js'), 'utf8')) >>> 0).toString(36);
   let lists = readLists(out);
   // The demo: a made-up order (labelled) while nobody has voted, so Trending and Top differ.
   if (opts.includeExamples && !lists.trending.length && !lists.top.length) {
@@ -116,6 +137,11 @@ function build(opts: AggOptions): Aggregate {
     if (ex?.trending?.length || ex?.top?.length) lists = { trending: ex.trending ?? [], top: ex.top ?? [], example: true };
   }
   writeFileSync(join(stage, 'index.html'), renderHome(a, lists));
+  for (const [dir, html] of [['submit', renderSubmit(a)], ['report', renderReport(a)], ['rules', renderRules()], ['privacy', renderPrivacy()]] as const) {
+    mkdirSync(join(stage, dir), { recursive: true });
+    writeFileSync(join(stage, dir, 'index.html'), html);
+  }
+  writeFileSync(join(stage, '404.html'), render404());
   for (const t of a.tests) {
     mkdirSync(join(stage, 't', t.slug), { recursive: true });
     writeFileSync(join(stage, 't', t.slug, 'index.html'), renderTest(a, t));
@@ -192,8 +218,7 @@ async function main(): Promise<number> {
     return 2;
   }
   if (cmd === 'fetch' || cmd === 'all') {
-    const entries = readRegistry(v.registry!, !!v['include-examples']);
-    const r = await fetchAll(entries, resolve(v.cache!), dirname(resolve(v.registry!)));
+    const r = await fetchAll(entries(v.registry!, !!v['include-examples']), resolve(v.cache!), dirname(resolve(v.registry!)));
     say(r.map((x) => `${x.status.padEnd(9)} ${x.url}${x.error ? `  (${x.error})` : ''}`).join('\n') || 'registry is empty', { fetched: r });
     if (cmd === 'fetch') return r.some((x) => x.status === 'error') ? 1 : 0;
   }
