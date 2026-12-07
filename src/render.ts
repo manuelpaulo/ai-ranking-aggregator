@@ -101,7 +101,7 @@ ${body}
 <footer class="foot">
 <div class="in">
 <span>${SITE.name} reads the open ${framework('ranking/0.1')} format. No ranking depends on this site.</span>
-<span>Each ranking’s data keeps its author’s license · aggregate data CC-BY-4.0 · <a href="${SITE.url}feed.xml">RSS: new rankings</a> · <a href="${SITE.url}mcp">MCP</a></span>
+<span>Each ranking’s data keeps its author’s license · aggregate data CC-BY-4.0 · <a href="${SITE.url}feed.xml">RSS: new rankings</a></span>
 </div>
 </footer>
 </body>
