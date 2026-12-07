@@ -78,6 +78,7 @@ function page(f: Frame, body: string): string {
 <link rel="alternate" type="application/atom+xml" title="New rankings · ${SITE.name}" href="${SITE.url}feed.xml">${f.ld ? `\n<script type="application/ld+json">${JSON.stringify(f.ld).replace(/</g, '\\u003c')}</script>` : ''}
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${f.root}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${f.root}assets/icons/apple-touch-icon.png">
 <link rel="preload" href="${f.root}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${f.root}assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${f.root}assets/site.css${ver()}">

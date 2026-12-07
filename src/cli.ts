@@ -107,6 +107,7 @@ function build(opts: AggOptions): Aggregate {
   for (const f of readdirSync(join(ROOT, 'src/api'))) if (f.endsWith('.php')) cpSync(join(ROOT, 'src/api', f), join(stage, 'api', f));
   cpSync(join(ROOT, 'src/root.htaccess'), join(stage, '.htaccess'));
   cpSync(join(ROOT, 'assets/fonts'), join(stage, 'assets/fonts'), { recursive: true });
+  cpSync(join(ROOT, 'assets/icons'), join(stage, 'assets/icons'), { recursive: true });
   ASSET.v = (hash(readFileSync(join(ROOT, 'src/site.css'), 'utf8') + readFileSync(join(ROOT, 'src/votes.js'), 'utf8')) >>> 0).toString(36);
   let lists = readLists(out);
   // The demo: a made-up order (labelled) while nobody has voted, so Trending and Top differ.
